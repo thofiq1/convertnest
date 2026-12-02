@@ -332,7 +332,7 @@ export default function ImageCompressor() {
               </button>
               {formatStale && (
                 <span style={{ fontSize: "0.8rem", color: "#b45309", alignSelf: "center" }}>
-                  Format changed — click Re-compress to apply it.
+                  Format changed. Click Re-compress to apply it.
                 </span>
               )}
               <button
@@ -398,7 +398,7 @@ export default function ImageCompressor() {
                       <>
                         {formatSize(img.originalSize)}
                         <span style={{ marginLeft: "0.4rem", fontWeight: 600, color: "#22c55e" }}>
-                          Already optimized — kept original
+                          Already optimized, kept original
                         </span>
                       </>
                     ) : (

@@ -12,7 +12,7 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-compress-pdf-without-losing-quality",
-    title: "How to Compress PDF Without Losing Quality — 2026 Guide",
+    title: "How to Compress PDF Without Losing Quality: 2026 Guide",
     description:
       "Learn three proven ways to reduce PDF file size without losing quality. Free online tools, Mac Preview, and more.",
     date: "2026-11-24",
@@ -27,7 +27,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-add-page-numbers-to-pdf-free",
-    title: "How to Add Page Numbers to PDF — 3 Free Methods",
+    title: "How to Add Page Numbers to PDF: 3 Free Methods",
     description:
       "Add page numbers to any PDF for free. Choose from online tools, desktop apps, and browser-based solutions.",
     date: "2026-11-24",
@@ -58,9 +58,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-merge-pdf-files-free",
-    title: "How to Merge PDF Files Into One — Free & Easy",
+    title: "How to Merge PDF Files Into One, Free & Easy",
     description:
-      "Combine multiple PDF files into a single document for free. No signup, no watermarks — works right in your browser.",
+      "Combine multiple PDF files into a single document for free. No signup, no watermarks. Works right in your browser.",
     date: "2026-11-24",
     readTime: "4 min read",
     keywords: ["merge pdf files", "combine pdf free", "join pdf documents"],
@@ -84,9 +84,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "best-free-online-pdf-tools-2026",
-    title: "10 Best Free Online PDF Tools in 2026 — No Download Needed",
+    title: "10 Best Free Online PDF Tools in 2026, No Download Needed",
     description:
-      "Discover the top 10 free online PDF tools for 2026. Compress, merge, split, convert, and more — all in your browser with no downloads or signups.",
+      "Discover the top 10 free online PDF tools for 2026. Compress, merge, split, convert, and more, all in your browser with no downloads or signups.",
     date: "2026-11-24",
     readTime: "6 min read",
     keywords: [
@@ -117,7 +117,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-reduce-image-size-for-website",
-    title: "How to Reduce Image Size for Your Website — Speed Up Load Time",
+    title: "How to Reduce Image Size for a Faster Website",
     description:
       "Optimize your website images for faster load times and better SEO. Learn the best image sizes, formats, and free compression tools.",
     date: "2026-11-24",
@@ -149,7 +149,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-convert-word-to-pdf-free",
-    title: "How to Convert Word to PDF Free — and Keep Your Formatting",
+    title: "How to Convert Word to PDF Free and Keep Your Formatting",
     description:
       "Convert Word documents to PDF without losing formatting. Compare three free methods and learn which one preserves your layout best.",
     date: "2026-11-24",
@@ -165,7 +165,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-compress-pdf-to-100kb",
-    title: "PDF Won't Go Under 100KB? How to Shrink It (and When It Can't)",
+    title: "PDF Won't Go Under 100KB? How to Shrink It, or Why It Can't",
     description:
       "Compress a PDF to 100KB, 200KB or 500KB for job, exam and government portals. Free, runs in your browser, and finds the best quality that fits.",
     date: "2026-11-24",
@@ -181,7 +181,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-compress-image-to-50kb",
-    title: "Getting a Photo Under 50KB or 20KB for Online Forms: A Practical Guide",
+    title: "How to Get a Photo Under 50KB or 20KB for Online Forms",
     description:
       "Reduce a photo, passport picture or signature to 50KB or 20KB for online application forms. Free, browser-based, and your photo never leaves your device.",
     date: "2026-11-24",
@@ -290,7 +290,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "us-visa-photo-size-ds-160",
-    title: "US Visa Photo Size for the DS-160: Pixels, KB and Common Rejections",
+    title: "US Visa Photo Size for the DS-160: Pixels, KB, Rejections",
     description:
       "The official DS-160 photo file rules: square JPEG, 600×600 to 1200×1200 pixels, 240 kB or less. Why uploads fail and how to fix the file for free.",
     date: "2026-11-26",
@@ -306,7 +306,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "ibps-photo-signature-size",
-    title: "IBPS Photo, Signature, Thumb and Declaration Size in Pixels and KB",
+    title: "IBPS Photo, Signature, Thumb, Declaration Size: Pixels, KB",
     description:
       "Standard IBPS-style sizes: photo 200×230 px (20–50 KB), signature 140×60 px (10–20 KB), left thumb 240×240 px, declaration 800×400 px. Make each file free.",
     date: "2026-11-26",
@@ -354,7 +354,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-unlock-pdf-remove-password",
-    title: "How to Unlock a PDF and Remove Its Password (When You Know It)",
+    title: "How to Unlock a PDF and Remove a Password You Know",
     description:
       "Remove a PDF password you know, or lift printing, copying and editing restrictions, free in your browser. The unlocked copy keeps selectable text.",
     date: "2026-11-26",
@@ -392,7 +392,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "opt-i-765-photo-document-upload-size",
-    title: "OPT and STEM OPT: I-765 Photo Size and Document Upload Limits",
+    title: "OPT and STEM OPT: I-765 Photo Size and File Upload Limits",
     description:
       "USCIS rules for online I-765 uploads: accepted file types, the 6MB limit and the December 2025 photo policy change, plus free tools to fix files.",
     date: "2026-11-26",
@@ -414,7 +414,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-compress-pdf-to-300kb",
-    title: "How to Compress a PDF to 300KB for Applications and Visa Forms",
+    title: "How to Compress a PDF to 300KB for Applications and Visas",
     description:
       "Get a scanned PDF under 300KB. How many pages fit, what you give up, and what to do when it won't fit. Free and private, in your browser.",
     date: "2026-11-26",
@@ -425,7 +425,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "file-type-not-accepted-upload-fix",
-    title: "“File Type Not Accepted”: How to Fix an Upload Form That Rejects Your File",
+    title: "“File Type Not Accepted”: How to Fix a Rejected Upload",
     description:
       "Why a form rejects HEIC, WebP, Word or image files, and how to convert each one to the JPG, PNG or PDF it wants. Free tools that run in your browser.",
     date: "2026-11-26",

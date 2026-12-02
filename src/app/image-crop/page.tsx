@@ -640,9 +640,9 @@ export default function ImageCrop() {
           Upload any image and use the interactive crop tool to select exactly the area you want. Drag the
           crop rectangle to reposition it, or drag the corner and edge handles to resize. Choose from aspect
           ratio presets like 1:1 for Instagram, 16:9 for YouTube thumbnails, or use free-form cropping for
-          custom dimensions. The rule-of-thirds grid helps you compose your crop perfectly. Click
+          custom dimensions. The rule-of-thirds grid helps you line up your crop. Click
           &ldquo;Apply Crop&rdquo; to see the result and download it. All processing happens in your
-          browser &mdash; your images are never uploaded to any server.
+          browser. Your images are never uploaded to any server.
         </p>
       </section>
     </ToolLayout>

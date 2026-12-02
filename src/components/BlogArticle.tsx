@@ -143,7 +143,7 @@ export function CtaBox({
           marginBottom: "0.75rem",
         }}
       >
-        Try {toolName} Now — Free, No Signup
+        Try {toolName} Now: Free, No Signup
       </p>
       <p
         style={{

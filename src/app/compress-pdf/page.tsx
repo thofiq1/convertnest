@@ -242,7 +242,7 @@ export default function CompressPDF() {
         <div style={{ fontSize: "2.5rem", marginBottom: "0.75rem" }}>📦</div>
         <p style={{ fontSize: "1.1rem", fontWeight: 600 }}>Drop PDF files here or click to browse</p>
         <p style={{ color: "var(--muted)", fontSize: "0.85rem", marginTop: "0.5rem" }}>
-          Compress one or multiple PDFs at once — 100% free, 100% private
+          Compress one or multiple PDFs at once. Free. Files stay on your device.
         </p>
         {typeError && <p role="alert" style={{ color: "#dc2626", fontSize: "0.85rem", marginTop: "0.75rem", fontWeight: 600 }}>{typeError}</p>}
       </div>

@@ -166,7 +166,7 @@ export default function HeicToJpg() {
           const updated = [...prev];
           const idx = updated.findIndex((r) => r.file === imgFile);
           if (idx >= 0) {
-            updated[idx] = { ...updated[idx], processing: false, fmtUsed: outputFormat, error: "Couldn't read this file — it may be damaged or not a real HEIC photo." };
+            updated[idx] = { ...updated[idx], processing: false, fmtUsed: outputFormat, error: "Couldn't read this file. It may be damaged or not a real HEIC photo." };
           }
           return updated;
         });
@@ -194,7 +194,7 @@ export default function HeicToJpg() {
           const updated = [...prev];
           const idx = updated.findIndex((r) => r.file === img.file);
           if (idx >= 0) {
-            updated[idx] = { ...updated[idx], processing: false, fmtUsed: outputFormat, error: "Couldn't read this file — it may be damaged or not a real HEIC photo." };
+            updated[idx] = { ...updated[idx], processing: false, fmtUsed: outputFormat, error: "Couldn't read this file. It may be damaged or not a real HEIC photo." };
           }
           return updated;
         });
@@ -336,7 +336,7 @@ export default function HeicToJpg() {
               </button>
               {formatStale && (
                 <span style={{ fontSize: "0.8rem", color: "#b45309", alignSelf: "center" }}>
-                  Format changed — click Re-convert to apply it.
+                  Format changed. Click Re-convert to apply it.
                 </span>
               )}
               <button onClick={() => {

@@ -47,7 +47,7 @@ export default function Footer() {
           </div>
           <p style={{ color: "var(--muted)", lineHeight: 1.6, fontSize: "0.8rem" }}>
             Free online file converter and PDF tools.
-            All processing happens in your browser — your data never leaves your device.
+            All processing happens in your browser. Your data never leaves your device.
           </p>
         </div>
 

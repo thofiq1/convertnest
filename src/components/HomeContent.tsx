@@ -7,6 +7,16 @@ import { tools, categories } from "@/lib/tools";
 import AdBanner from "@/components/AdBanner";
 import { useState } from "react";
 import { SITE_URL } from "@/lib/site";
+import { homeFaqs } from "@/lib/homeFaqs";
+
+/* ── Link text for the exam and visa preset pages ── */
+const examLinkLabels: Record<string, string> = {
+  "us-visa-photo-resizer": "US Visa Photo Resizer",
+  "ibps-photo-signature-resizer": "IBPS Photo and Signature Resizer",
+  "india-visa-photo-resizer": "India Visa Photo Resizer",
+  "pan-card-photo-signature-resizer": "PAN Card Photo and Signature Resizer",
+  "uscis-i-765-opt-photo-document-resizer": "OPT (Form I-765) Photo and Document Resizer",
+};
 
 /* ── Category color system ── */
 const categoryColors: Record<string, { color: string; glow: string; bg: string }> = {
@@ -257,7 +267,7 @@ export default function HomeContent() {
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
-              {tools.length} Free Tools — No Signup Required
+              {tools.length} Free Tools, No Signup Required
             </span>
           </div>
 
@@ -337,7 +347,7 @@ export default function HomeContent() {
       >
         {[
           { icon: "🔒", text: "Files never leave your device" },
-          { icon: "⚡", text: "Instant processing" },
+          { icon: "⚡", text: "Runs on your device" },
           { icon: "♾️", text: "No daily limits" },
           { icon: "✨", text: "No watermarks" },
         ].map((item) => (
@@ -570,7 +580,7 @@ export default function HomeContent() {
             Why Choose FitTheFile?
           </h2>
           <p style={{ color: "var(--muted)", marginBottom: "2.5rem", fontSize: "0.95rem", textAlign: "center" }}>
-            Trusted by thousands of users worldwide
+            Built for upload limits, private by design
           </p>
           <div
             style={{
@@ -581,13 +591,13 @@ export default function HomeContent() {
           >
             {[
               {
-                title: "100% Free — No Hidden Fees",
+                title: "Free, No Hidden Fees",
                 text: "Every tool is completely free. No signup, no daily limits, no premium upsells. Convert as many files as you need.",
                 icon: "💰",
               },
               {
                 title: "Your Files Stay Private",
-                text: "All processing happens right in your browser. Your files are never uploaded to any server. Total privacy, guaranteed.",
+                text: "All processing happens right in your browser. Your files are never uploaded to any server.",
                 icon: "🛡️",
               },
               {
@@ -597,7 +607,7 @@ export default function HomeContent() {
               },
               {
                 title: "Professional Quality",
-                text: "Advanced compression algorithms, high-resolution exports, and accurate conversions that match premium tools.",
+                text: "Type a size limit and get the best quality that fits under it. Results show the final size before you download.",
                 icon: "✨",
               },
             ].map((item) => (
@@ -639,7 +649,7 @@ export default function HomeContent() {
           <p>
             FitTheFile is your go-to platform for free online file conversion. Whether you need to
             compress a PDF to reduce its file size, merge multiple PDFs into one document, split
-            pages from a PDF, or convert between image formats like JPG, PNG, and WebP — we have
+            pages from a PDF, or convert between image formats like JPG, PNG, and WebP, we have
             you covered. All tools work directly in your browser for maximum speed and privacy.
           </p>
           <p style={{ marginTop: "0.75rem" }}>
@@ -648,6 +658,111 @@ export default function HomeContent() {
             and our image compressor for optimizing website images. Every tool is free to use with no
             daily limits.
           </p>
+        </section>
+
+        {/* ── Popular size limits (plain text links) ── */}
+        <section style={{ marginTop: "1rem" }}>
+          <h2 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "0.35rem" }}>
+            Popular size limits
+          </h2>
+          <p style={{ color: "var(--muted)", fontSize: "0.9rem", marginBottom: "1rem" }}>
+            Pick the limit your upload form asks for.
+          </p>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "1.25rem 2rem",
+            }}
+          >
+            {[
+              {
+                heading: "PDF",
+                links: pdfSizePages.map((p) => ({ href: `/${p.slug}`, label: `Compress PDF to ${p.kb}KB` })),
+              },
+              {
+                heading: "Image",
+                links: sizePages.map((p) => ({ href: `/${p.slug}`, label: `Compress Image to ${p.kb}KB` })),
+              },
+              {
+                heading: "Exam and visa photos",
+                links: examPages.map((p) => ({ href: `/${p.slug}`, label: examLinkLabels[p.slug] ?? p.navLabel })),
+              },
+            ].map((group) => (
+              <div key={group.heading}>
+                <h3 style={{ fontSize: "0.95rem", fontWeight: 700, marginBottom: "0.5rem" }}>
+                  {group.heading}
+                </h3>
+                <ul style={{ listStyle: "none", padding: 0, margin: 0, fontSize: "0.9rem", lineHeight: 1.9 }}>
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} style={{ color: "var(--primary)" }}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── FAQ ── */}
+        <section style={{ marginTop: "3rem", marginBottom: "1rem" }}>
+          <h2 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "1rem" }}>
+            Frequently Asked Questions
+          </h2>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+            {homeFaqs.map((faq) => (
+              <details
+                key={faq.question}
+                style={{
+                  background: "var(--card-bg)",
+                  border: "1px solid var(--card-border)",
+                  borderRadius: "0.75rem",
+                  overflow: "hidden",
+                }}
+              >
+                <summary
+                  style={{
+                    padding: "1rem 1.25rem",
+                    fontWeight: 600,
+                    fontSize: "0.95rem",
+                    cursor: "pointer",
+                    listStyle: "none",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                  }}
+                >
+                  {faq.question}
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ flexShrink: 0, marginLeft: "0.75rem", color: "var(--muted)" }}
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </summary>
+                <div
+                  style={{
+                    padding: "0 1.25rem 1rem",
+                    color: "var(--muted)",
+                    fontSize: "0.9rem",
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {faq.answer}
+                </div>
+              </details>
+            ))}
+          </div>
         </section>
       </div>
     </div>

@@ -417,7 +417,7 @@ export default function SvgToPng() {
               </button>
               {formatStale && (
                 <span style={{ fontSize: "0.8rem", color: "#b45309", alignSelf: "center" }}>
-                  Format changed — click Re-convert to apply it.
+                  Format changed. Click Re-convert to apply it.
                 </span>
               )}
               <button onClick={() => {
@@ -515,7 +515,7 @@ export default function SvgToPng() {
           factor (1x to 4x) to control the output resolution, or enter a custom width for precise sizing.
           When converting to JPG, pick a background color to replace transparent areas. Batch convert
           multiple SVGs at once and download individually or as a ZIP file. All processing happens in your
-          browser &mdash; your files are never uploaded to any server.
+          browser. Your files are never uploaded to any server.
         </p>
       </section>
     </ToolLayout>

@@ -298,7 +298,7 @@ export default function ImageConverter() {
               </button>
               {formatStale && (
                 <span style={{ fontSize: "0.8rem", color: "#b45309", alignSelf: "center" }}>
-                  Format changed — click Re-convert to apply it.
+                  Format changed. Click Re-convert to apply it.
                 </span>
               )}
               <button onClick={() => {

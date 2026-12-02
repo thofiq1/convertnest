@@ -395,7 +395,7 @@ export default function PDFWatermark() {
           Upload your PDF and customize the watermark text, font size, opacity, color, and position.
           Preview how the watermark looks on the first page before applying it to the entire document.
           Choose diagonal for a classic draft watermark or center, top, and bottom for stamps and labels.
-          All processing happens locally in your browser &mdash; your files stay private and are never uploaded to a server.
+          All processing happens locally in your browser. Your files stay private and are never uploaded to a server.
         </p>
       </section>
     </ToolLayout>

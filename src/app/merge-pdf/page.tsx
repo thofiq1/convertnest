@@ -164,7 +164,7 @@ export default function MergePDF() {
       if (msg.toLowerCase().includes("encrypt") || msg.toLowerCase().includes("password")) {
         alert(`${currentName || "One of these PDFs"} needs a password to open. Unlock it first with the PDF Unlock tool, then merge.`);
       } else {
-        alert(currentName ? `Couldn't read ${currentName} — it may be damaged or not a real PDF. Remove it and try again.` : "Error merging PDFs. Please check your files and try again.");
+        alert(currentName ? `Couldn't read ${currentName}. It may be damaged or not a real PDF. Remove it and try again.` : "Error merging PDFs. Please check your files and try again.");
       }
     }
     mergingRef.current = false;

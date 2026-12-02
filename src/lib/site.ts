@@ -23,6 +23,6 @@ export const DEFAULT_OG_IMAGES = [
     url: "/opengraph-image",
     width: 1200,
     height: 630,
-    alt: "FitTheFile — Make any PDF or photo fit an upload limit",
+    alt: "FitTheFile: Make any PDF or photo fit an upload limit",
   },
 ];

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 // Default social share card for every route that doesn't define its own.
-export const alt = "FitTheFile — Make any PDF or photo fit an upload limit";
+export const alt = "FitTheFile: Make any PDF or photo fit an upload limit";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

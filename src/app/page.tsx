@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import HomeContent from "@/components/HomeContent";
 import { DEFAULT_OG_IMAGES } from "@/lib/site";
+import FaqSchema from "@/components/FaqSchema";
+import { homeFaqs } from "@/lib/homeFaqs";
 
 export const metadata: Metadata = {
   title: { absolute: "Compress PDF & Photos to Any KB Size, Free | FitTheFile" },
@@ -17,5 +19,10 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <HomeContent />;
+  return (
+    <>
+      <FaqSchema faqs={homeFaqs} />
+      <HomeContent />
+    </>
+  );
 }

@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import { tools } from "@/lib/tools";
 
 export const metadata: Metadata = {
-  title: "About FitTheFile and Its Founder, Thofiq Imamsab",
+  title: { absolute: "About FitTheFile and Its Founder, Thofiq Imamsab" },
   alternates: { canonical: "/about" },
-  description: "Who builds FitTheFile and why: free PDF and image tools that fit files under upload limits, built by developer Thofiq Imamsab. Files never leave your browser.",
+  description: "Who builds FitTheFile and why: free PDF and image tools that fit files under upload limits, built by developer Thofiq Imamsab. Files stay in your browser.",
 };
 
 export default function AboutPage() {
@@ -16,7 +16,7 @@ export default function AboutPage() {
         <p style={{ fontSize: "1.1rem", marginBottom: "1.5rem" }}>
           FitTheFile is a collection of <strong>{tools.length} free online tools</strong> for
           PDF conversion, image processing, and file management. Compress PDFs, merge documents,
-          convert images — everything you need, right in your browser.
+          convert images, all in your browser.
         </p>
 
         <h2 id="founder" style={{ fontSize: "1.25rem", fontWeight: 700, marginTop: "2rem", marginBottom: "0.5rem" }}>
@@ -43,7 +43,7 @@ export default function AboutPage() {
         </h2>
         <p>
           We believe essential file tools should be free, fast, and private. That&apos;s why every tool on
-          FitTheFile runs entirely in your browser. No sign-ups, no file uploads to servers, no limits.
+          FitTheFile runs entirely in your browser. No sign-ups and no file uploads to servers.
         </p>
 
         <h2 style={{ fontSize: "1.25rem", fontWeight: 700, marginTop: "2rem", marginBottom: "0.5rem" }}>
@@ -51,7 +51,7 @@ export default function AboutPage() {
         </h2>
         <p>
           All processing happens client-side using JavaScript. When you compress a PDF, merge files, or convert
-          images, the work is done right in your browser. Your files never leave your device — they are never
+          images, the work is done right in your browser. Your files never leave your device. They are never
           uploaded to any server.
         </p>
 

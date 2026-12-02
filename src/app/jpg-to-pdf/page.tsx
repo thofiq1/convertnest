@@ -213,7 +213,7 @@ export default function JPGtoPDF() {
       } else if (current && isHeicFile(current)) {
         setError({ message: `${current.name}: ${HEIC_HINT}.`, heic: true });
       } else if (current) {
-        setError({ message: `Couldn't add ${current.name} to the PDF — it may be damaged or in a format your browser can't read. Remove it and try again.`, heic: false });
+        setError({ message: `Couldn't add ${current.name} to the PDF. It may be damaged or in a format your browser can't read. Remove it and try again.`, heic: false });
       } else {
         setError({ message: "Error creating PDF. Please try again.", heic: false });
       }

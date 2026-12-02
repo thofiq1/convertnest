@@ -4,7 +4,7 @@ export const metadata: Metadata = {
   title: "Contact Us",
   alternates: { canonical: "/contact" },
   description:
-    "Get in touch with the FitTheFile team. Questions, feedback, or feature requests — we'd love to hear from you.",
+    "Get in touch with the FitTheFile team. Questions, feedback, or feature requests. We'd love to hear from you.",
 };
 
 export default function ContactPage() {

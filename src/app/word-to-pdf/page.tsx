@@ -69,7 +69,7 @@ export default function WordToPDF() {
       const result = await mammoth.convertToHtml({ arrayBuffer });
       const safeHtml = sanitizeHtml(result.value);
       if (!safeHtml.replace(/<[^>]*>/g, "").trim() && !/<img/i.test(safeHtml)) {
-        alert("This document appears to be empty — there is nothing to convert.");
+        alert("This document appears to be empty. There is nothing to convert.");
         setFile(null);
         setProcessing(false);
         return;
@@ -262,7 +262,7 @@ export default function WordToPDF() {
               </button>
 
               <p style={{ fontSize: "0.75rem", color: "var(--muted)", marginTop: "0.5rem", textAlign: "center" }}>
-                Uses your browser&apos;s print dialog — select &quot;Save as PDF&quot; as the destination.
+                Uses your browser&apos;s print dialog. Select &quot;Save as PDF&quot; as the destination.
               </p>
             </>
           )}

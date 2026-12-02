@@ -32,7 +32,7 @@ export default function PrivacyPage() {
           At FitTheFile, we take your privacy seriously. All of our file
           conversion and processing tools are designed to run entirely in your
           web browser using client-side JavaScript. This means your files never
-          leave your device — they are never uploaded to any server.
+          leave your device. They are never uploaded to any server.
         </p>
 
         <h2
@@ -166,15 +166,15 @@ export default function PrivacyPage() {
           }}
         >
           <li>
-            <strong>Google Analytics cookies</strong> — used to distinguish
+            <strong>Google Analytics cookies</strong>: used to distinguish
             unique users and track sessions (e.g., _ga, _gid)
           </li>
           <li>
-            <strong>Google AdSense cookies</strong> — used to serve relevant
+            <strong>Google AdSense cookies</strong>: used to serve relevant
             advertisements and track ad performance
           </li>
           <li>
-            <strong>DoubleClick cookies</strong> — used by Google for ad
+            <strong>DoubleClick cookies</strong>: used by Google for ad
             serving and frequency capping
           </li>
         </ul>

@@ -291,7 +291,7 @@ function HtmlToPdfTool() {
         <p>
           Paste your HTML code into the editor above and click &quot;Preview&quot; to see how it looks.
           Adjust the paper size, orientation, and margin settings as needed. Then click &quot;Convert to PDF&quot;
-          to open your browser&apos;s print dialog &mdash; select &quot;Save as PDF&quot; as the destination to download your file.
+          to open your browser&apos;s print dialog. Select &quot;Save as PDF&quot; as the destination to download your file.
           All rendering happens locally in your browser. Your HTML content is never uploaded to any server.
         </p>
       </section>

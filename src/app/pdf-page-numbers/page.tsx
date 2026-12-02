@@ -437,7 +437,7 @@ export default function PDFPageNumbers() {
           Upload your PDF and configure page number position, format, and starting number.
           Preview how the numbers will look on your pages before applying. Use the skip first page
           option for documents with a title page. Choose from formats like simple numbers, &quot;Page X&quot;,
-          or &quot;X of N&quot; styles. All processing happens locally in your browser &mdash; your files
+          or &quot;X of N&quot; styles. All processing happens locally in your browser. Your files
           stay private.
         </p>
       </section>

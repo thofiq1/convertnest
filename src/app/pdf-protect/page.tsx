@@ -29,7 +29,7 @@ export default function PDFProtect() {
         </p>
         <p style={{ color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.6, maxWidth: "36rem", margin: "0 auto" }}>
           We&apos;re upgrading our encryption engine and won&apos;t give you a file that only looks protected.
-          Meanwhile, you can password-protect a PDF for free with Preview on Mac or Microsoft Word &mdash;{" "}
+          Meanwhile, you can password-protect a PDF for free with Preview on Mac or Microsoft Word:{" "}
           <Link href="/blog/how-to-password-protect-pdf-free" style={{ color: "var(--primary)", fontWeight: 600 }}>
             see our step-by-step guide
           </Link>.
