@@ -12,7 +12,7 @@ export const tools: Tool[] = [
     name: "Compress PDF",
     slug: "compress-pdf",
     description:
-      "Shrink PDF file size with an adjustable quality level. Free online PDF compressor — no signup, no watermarks.",
+      "Shrink PDF file size with an adjustable quality level. Free online PDF compressor with no signup and no watermarks.",
     category: "PDF",
     icon: "📦",
     keywords: ["compress pdf", "pdf compressor", "reduce pdf size", "shrink pdf"],
@@ -30,10 +30,10 @@ export const tools: Tool[] = [
     name: "Split PDF",
     slug: "split-pdf",
     description:
-      "Extract pages from a PDF or split it into separate files. Select the pages you need.",
+      "Extract pages from a PDF into a new file, or split every page into its own PDF. Pick pages by thumbnail or range.",
     category: "PDF",
     icon: "✂️",
-    keywords: ["split pdf", "extract pdf pages", "separate pdf", "pdf splitter"],
+    keywords: ["split pdf", "extract pages from pdf", "extract pdf pages", "separate pdf", "pdf splitter"],
   },
   {
     name: "JPG to PDF",
@@ -48,10 +48,10 @@ export const tools: Tool[] = [
     name: "PDF to JPG",
     slug: "pdf-to-jpg",
     description:
-      "Convert PDF pages to high-quality JPG images. Download each page as a separate image.",
+      "Convert PDF pages to JPG or PNG images. Choose pages and resolution, then download each page as an image.",
     category: "PDF",
     icon: "📄",
-    keywords: ["pdf to jpg", "pdf to image", "convert pdf to jpg", "pdf to png"],
+    keywords: ["pdf to jpg", "pdf to image", "pdf to image converter", "convert pdf to jpg", "pdf to png", "pdf to photo"],
   },
   {
     name: "Image Compressor",
@@ -90,10 +90,10 @@ export const tools: Tool[] = [
     name: "Word to PDF",
     slug: "word-to-pdf",
     description:
-      "Convert Word documents (.docx) to PDF. Text, headings, lists and tables carry over; complex layouts may shift.",
+      "Convert Word documents (.docx) to PDF in your browser. Text, headings, lists and tables carry over. Complex layouts may shift.",
     category: "Document",
     icon: "📝",
-    keywords: ["word to pdf", "docx to pdf", "convert word to pdf", "doc to pdf"],
+    keywords: ["word to pdf", "word to pdf converter", "docx to pdf", "convert word to pdf", "doc to pdf"],
   },
   {
     name: "Rotate PDF",

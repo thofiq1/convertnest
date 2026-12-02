@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useRef, useEffect } from "react";
 import { sanitizeHtml, escapeHtml } from "@/lib/sanitizeHtml";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize } from "@/utils/fileValidation";
@@ -145,11 +146,15 @@ export default function WordToPDF() {
     <ErrorBoundary>
     <ToolLayout
       slug="word-to-pdf"
-      title="Word to PDF"
-      description="Convert Word documents (.docx) to PDF. Preview your document before converting."
+      title="Word to PDF Converter"
+      description="Convert a Word document (.docx) to PDF in your browser. Preview it first, then save it as a PDF. Free, no signup, nothing uploaded."
+      related={["merge-pdf", "compress-pdf", "pdf-page-numbers"]}
       faqs={[
-        { question: "Will my formatting be preserved?", answer: "Most formatting transfers well including headings, tables, lists, and images. Complex layouts with custom fonts may need minor adjustments." },
-        { question: "Can I convert .doc files (older Word format)?", answer: "Only .docx files (Word 2007+) are supported. Save older .doc files as .docx in Word first, then convert here." },
+        { question: "Is this Word to PDF converter free?", answer: "Yes. There is no signup, no daily limit and the tool adds no watermark. The site is paid for by ads. Files up to 50 MB are accepted." },
+        { question: "Is my Word file uploaded to a server?", answer: "No. The .docx file is opened and converted inside your browser, so it never leaves your device." },
+        { question: "Will my formatting be preserved?", answer: "Headings, bold and italic text, lists, tables, links and images carry over. Fonts, colours, columns, page headers and footers are not kept. The PDF uses A4 pages with a serif font, so a complex layout will look different. Check the preview before you save." },
+        { question: "Why does it open my browser's print dialog?", answer: "The PDF is made by your browser's own Save as PDF feature. Choose Save as PDF as the destination. In most browsers the text in the saved PDF stays selectable and searchable." },
+        { question: "Can I convert .doc files (older Word format)?", answer: "Only .docx files (Word 2007 and later) are supported. Open the older .doc file in Word or Google Docs, save it as .docx, then convert it here." },
       ]}
     >
       {sizeWarning && (
@@ -265,14 +270,45 @@ export default function WordToPDF() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Convert Word to PDF
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to convert Word to PDF
+        </h2>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop your .docx file on the box above, or click it to browse. The file opens in your browser and is not uploaded.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Check the preview. Pick a font size from 10pt to 16pt if you want smaller or larger text.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click &quot;Convert to PDF (Print)&quot;. Your browser&apos;s print dialog opens in a new tab, so allow pop-ups if your browser asks.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Choose &quot;Save as PDF&quot; as the destination and save the file.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          What changes when you convert a Word file to PDF here
         </h2>
         <p>
-          Upload your .docx file and preview the document with your chosen font size. Click &quot;Convert
-          to PDF&quot; to open your browser&apos;s print dialog — select &quot;Save as PDF&quot; as the
-          destination. The document is styled with professional typography for clean PDF output. All
-          processing happens locally — your documents are never uploaded anywhere.
+          This converter reads the content of your document: headings, paragraphs, bold and italic text, lists,
+          tables, links and images. It then lays that content out on A4 pages with 2 cm margins and a serif font.
+          Fonts, colours, columns and page headers and footers from the Word file are not carried over. That works
+          well for letters, essays, reports and simple resumes. A heavily designed document will look different,
+          so check the preview first.
+        </p>
+        <p style={{ marginTop: "0.75rem" }}>
+          Tip: your browser may print the date and page address at the top and bottom of each page. Turn off
+          &quot;Headers and footers&quot; in the print dialog to remove them.
+        </p>
+        <p style={{ marginTop: "0.75rem" }}>
+          Need the layout to match Word exactly? Our guide on{" "}
+          <Link href="/blog/how-to-convert-word-to-pdf-free" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to convert Word to PDF and keep your formatting</Link>{" "}
+          covers the export options built into Word and Google Docs.
+        </p>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          After converting
+        </h2>
+        <p>
+          PDF too large for an upload form? Use{" "}
+          <Link href="/compress-pdf-to-100kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress PDF to 100KB</Link>,{" "}
+          <Link href="/compress-pdf-to-200kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>200KB</Link> or{" "}
+          <Link href="/compress-pdf-to-500kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>500KB</Link>. To join it with other
+          documents, use <Link href="/merge-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Merge PDF</Link>.
         </p>
       </section>
     </ToolLayout>

@@ -8,7 +8,7 @@ export interface SizeFaq {
 }
 
 export interface SizeContent {
-  metaDescription: string; // keep under ~150 characters
+  metaDescription: string; // keep under ~155 characters
   bestFor: string; // one line shown under the H1
   expect: string; // what realistically fits at this size
   tips: string[]; // size-specific tips
@@ -114,7 +114,7 @@ export const imageSizeContent: Record<number, SizeContent> = {
   },
   100: {
     metaDescription:
-      "Compress any photo to under 100KB for job, visa and profile uploads. Sharpest JPG that fits, free, nothing uploaded.",
+      "Compress an image to 100KB or less for job, visa and profile uploads. JPG, PNG or WebP in, the sharpest JPG that fits out. Free, nothing uploaded.",
     bestFor: "Best for job applications, visa forms and profile pictures.",
     expect:
       "At 100KB most photos look very close to the original at normal viewing size. Portraits and documents keep plenty of detail; only very large, detailed photos need resizing to fit.",
@@ -237,10 +237,10 @@ export const imageSizeContent: Record<number, SizeContent> = {
 export const pdfSizeContent: Record<number, SizeContent> = {
   50: {
     metaDescription:
-      "Compress a one-page PDF to under 50KB for strict exam and government forms. Best quality that fits, free, no upload.",
+      "Compress a PDF to 50KB or less for strict exam and government forms. Type the limit, get the best quality that fits. Free, no signup, no upload.",
     bestFor: "Best for single-page certificates and forms with a very strict 50KB limit.",
     expect:
-      "50KB is very tight for a PDF. A single page, especially a simple certificate or form, can usually fit while staying readable. Multi-page documents often can't, and the tool will tell you the smallest size it reached instead of giving you an unreadable file.",
+      "50KB is very tight for a PDF. A single page, especially a simple certificate or form, can usually fit while staying readable. Multi-page documents often can't, and at this size the text can become too blurry to read, so always open the result and check it before you upload. If the file cannot reach 50KB at all, the tool tells you the smallest size it reached.",
     tips: [
       "Upload only the page the form needs. Use Split PDF to extract it first.",
       "Crop away margins and backgrounds before converting photos of documents to PDF.",
@@ -261,7 +261,7 @@ export const pdfSizeContent: Record<number, SizeContent> = {
   },
   100: {
     metaDescription:
-      "Compress a PDF to under 100KB for job, exam and university portals. Type the limit, get a readable PDF. Free, private.",
+      "Compress a PDF to 100KB or less for job, exam and university portals. Type the limit, get the best quality that fits. Free, no signup, no upload.",
     bestFor: "Best for job applications, exam forms and university portals.",
     expect:
       "100KB comfortably fits one to a few pages of a scanned or text document while staying readable. Longer documents may need splitting. The tool reports honestly if it can't reach the target.",
@@ -285,7 +285,7 @@ export const pdfSizeContent: Record<number, SizeContent> = {
   },
   200: {
     metaDescription:
-      "Compress a PDF to under 200KB for government, visa and certificate uploads. Readable results, free, nothing uploaded.",
+      "Compress or resize a PDF to 200KB or less for government, visa and certificate uploads. Free, no signup, and the file never leaves your browser.",
     bestFor: "Best for government forms, visa applications and certificates.",
     expect:
       "200KB is enough for several pages of a typical scanned document at readable quality. Certificates with colour seals and photos fit well as long as there aren't too many pages.",
@@ -309,7 +309,7 @@ export const pdfSizeContent: Record<number, SizeContent> = {
   },
   300: {
     metaDescription:
-      "Shrink scanned documents and application packets to under 300KB. Readable PDF, best quality that fits. Free, private.",
+      "Compress a PDF to 300KB or less. Made for scanned documents, application packets and visa forms. Free, no signup, nothing uploaded.",
     bestFor: "Best for scanned documents, application packets and visa forms with a 300KB cap.",
     expect:
       "300KB gives room for a multi-page scanned packet at clear, readable quality. Colour photos inside the document are what take up the most space.",
@@ -333,7 +333,7 @@ export const pdfSizeContent: Record<number, SizeContent> = {
   },
   500: {
     metaDescription:
-      "Compress PDFs to under 500KB for email attachments, resumes and multi-page documents. Clear results, free and private.",
+      "Compress a PDF to 500KB or less for email, resumes and application forms. Reduce the PDF size in your browser. Free, no signup, nothing uploaded.",
     bestFor: "Best for email attachments, resumes and longer multi-page documents.",
     expect:
       "500KB is enough for a long scanned document or a photo-heavy PDF at good quality. Short text documents usually end up well below the limit.",

@@ -3,15 +3,15 @@
 > FitTheFile makes any PDF or photo fit an upload limit: compress to 100KB, 50KB or any size, plus merge, split and convert. Free online PDF and image tools that run entirely in the browser. Files are never uploaded to a server. No signup, no watermarks, no daily limits.
 
 ## Tools
-- [Compress PDF](https://fitthefile.com/compress-pdf): Shrink PDF file size with an adjustable quality level. Free online PDF compressor — no signup, no watermarks.
+- [Compress PDF](https://fitthefile.com/compress-pdf): Shrink PDF file size with an adjustable quality level. Free online PDF compressor with no signup and no watermarks.
 - [Merge PDF](https://fitthefile.com/merge-pdf): Combine multiple PDF files into one document. Drag and drop to reorder pages easily.
-- [Split PDF](https://fitthefile.com/split-pdf): Extract pages from a PDF or split it into separate files. Select the pages you need.
+- [Split PDF](https://fitthefile.com/split-pdf): Extract pages from a PDF into a new file, or split every page into its own PDF. Pick pages by thumbnail or range.
 - [JPG to PDF](https://fitthefile.com/jpg-to-pdf): Convert JPG images to PDF. Combine multiple images into a single PDF document.
-- [PDF to JPG](https://fitthefile.com/pdf-to-jpg): Convert PDF pages to high-quality JPG images. Download each page as a separate image.
+- [PDF to JPG](https://fitthefile.com/pdf-to-jpg): Convert PDF pages to JPG or PNG images. Choose pages and resolution, then download each page as an image.
 - [Image Compressor](https://fitthefile.com/image-compressor): Compress JPEG, PNG, and WebP images with a quality slider. Reduce image file size instantly.
 - [Image Converter](https://fitthefile.com/image-converter): Convert images to JPG, PNG or WebP, including BMP and GIF files. Free and fast format conversion.
 - [Image Resizer](https://fitthefile.com/image-resizer): Resize images to any dimension. Set custom width and height or choose from social media presets.
-- [Word to PDF](https://fitthefile.com/word-to-pdf): Convert Word documents (.docx) to PDF. Text, headings, lists and tables carry over; complex layouts may shift.
+- [Word to PDF](https://fitthefile.com/word-to-pdf): Convert Word documents (.docx) to PDF in your browser. Text, headings, lists and tables carry over. Complex layouts may shift.
 - [Rotate PDF](https://fitthefile.com/rotate-pdf): Rotate PDF pages 90, 180, or 270 degrees. Fix scanned documents with wrong orientation.
 - [PDF Watermark](https://fitthefile.com/pdf-watermark): Add text watermarks to your PDF files. Customize font size, opacity, position, and color.
 - [PDF Page Numbers](https://fitthefile.com/pdf-page-numbers): Add page numbers to your PDF. Choose position, format, and starting number. Free and easy.
@@ -78,4 +78,8 @@
 - [How to Compress an Image to 200KB for Forms and Email](https://fitthefile.com/blog/how-to-compress-image-to-200kb): Get a photo or document picture under 200KB as a JPG. Free, in your browser, with real test results and advice on when a PDF is the better choice.
 - [How to Compress a PDF to 300KB for Applications and Visa Forms](https://fitthefile.com/blog/how-to-compress-pdf-to-300kb): Get a scanned PDF under 300KB. How many pages fit, what you give up, and what to do when it won't fit. Free and private, in your browser.
 - [“File Type Not Accepted”: How to Fix an Upload Form That Rejects Your File](https://fitthefile.com/blog/file-type-not-accepted-upload-fix): Why a form rejects HEIC, WebP, Word or image files, and how to convert each one to the JPG, PNG or PDF it wants. Free tools that run in your browser.
+- [How to Convert a PDF to JPG or PNG Images (Free, No Upload)](https://fitthefile.com/blog/how-to-convert-pdf-to-jpg-image): Turn PDF pages into JPG or PNG pictures in your browser. Pick pages, resolution and quality. With real pixel and file sizes from our tests.
+- [How to Compress a PDF to 50KB (and When 50KB Is Not Enough)](https://fitthefile.com/blog/how-to-compress-pdf-to-50kb): Get a PDF under 50KB for strict upload forms. Our tests show what fits: usually one page. Plus what to do when the text turns blurry.
+- [How to Combine Photos into One PDF (JPG to PDF, Free)](https://fitthefile.com/blog/how-to-convert-jpg-to-pdf): Put several JPG or PNG photos into a single PDF, one per page. Set the order, page size and margin. Free, and it runs in your browser.
+- [How to Rotate PDF Pages and Save the File the Right Way Up](https://fitthefile.com/blog/how-to-rotate-pdf-pages): Fix sideways or upside-down pages in a PDF. Rotate one page or all of them and save the change for good. Free, with no upload and no quality loss.
 

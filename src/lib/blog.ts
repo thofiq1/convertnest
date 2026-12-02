@@ -434,6 +434,50 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-converter",
     relatedToolName: "Image Converter",
   },
+  {
+    slug: "how-to-convert-pdf-to-jpg-image",
+    title: "How to Convert a PDF to JPG or PNG Images (Free, No Upload)",
+    description:
+      "Turn PDF pages into JPG or PNG pictures in your browser. Pick pages, resolution and quality. With real pixel and file sizes from our tests.",
+    date: "2026-12-02",
+    readTime: "4 min read",
+    keywords: ["pdf to image", "pdf to image converter", "convert pdf to image", "pdf to jpg free", "pdf to photo", "pdf to png"],
+    relatedTool: "pdf-to-jpg",
+    relatedToolName: "PDF to JPG",
+  },
+  {
+    slug: "how-to-compress-pdf-to-50kb",
+    title: "How to Compress a PDF to 50KB (and When 50KB Is Not Enough)",
+    description:
+      "Get a PDF under 50KB for strict upload forms. Our tests show what fits: usually one page. Plus what to do when the text turns blurry.",
+    date: "2026-12-02",
+    readTime: "4 min read",
+    keywords: ["compress pdf to 50kb", "reduce pdf size to 50kb", "pdf under 50kb", "pdf size reducer 50kb"],
+    relatedTool: "compress-pdf-to-50kb",
+    relatedToolName: "Compress PDF to 50KB",
+  },
+  {
+    slug: "how-to-convert-jpg-to-pdf",
+    title: "How to Combine Photos into One PDF (JPG to PDF, Free)",
+    description:
+      "Put several JPG or PNG photos into a single PDF, one per page. Set the order, page size and margin. Free, and it runs in your browser.",
+    date: "2026-12-02",
+    readTime: "4 min read",
+    keywords: ["jpg to pdf", "convert image to pdf", "combine photos into one pdf", "photo to pdf", "png to pdf"],
+    relatedTool: "jpg-to-pdf",
+    relatedToolName: "JPG to PDF",
+  },
+  {
+    slug: "how-to-rotate-pdf-pages",
+    title: "How to Rotate PDF Pages and Save the File the Right Way Up",
+    description:
+      "Fix sideways or upside-down pages in a PDF. Rotate one page or all of them and save the change for good. Free, with no upload and no quality loss.",
+    date: "2026-12-02",
+    readTime: "4 min read",
+    keywords: ["rotate pdf", "rotate pdf pages", "rotate one page in pdf", "rotate pdf and save", "fix sideways pdf"],
+    relatedTool: "rotate-pdf",
+    relatedToolName: "Rotate PDF",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

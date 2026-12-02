@@ -3,6 +3,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { loadPdf } from "@/lib/pdfOpen";
 import { parsePageRange } from "@/lib/pageRange";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize } from "@/utils/fileValidation";
@@ -205,11 +206,15 @@ export default function SplitPDF() {
     <ErrorBoundary fallbackMessage="The PDF splitter encountered an error. Please refresh and try again.">
     <ToolLayout
       slug="split-pdf"
-      title="Split PDF"
-      description="Extract specific pages or split every page into a separate PDF. Visual page selector included."
+      title="Split PDF: Extract Pages from a PDF"
+      description="Extract the pages you need into a new PDF, or split every page into its own file. Free, no signup, nothing uploaded."
+      related={["merge-pdf", "compress-pdf", "rotate-pdf"]}
       faqs={[
-        { question: "Can I extract specific pages from a PDF?", answer: "Yes. Click individual page thumbnails to select them, or enter a page range like '1-3, 5, 7-10' for precise control." },
-        { question: "Can I split every page into a separate file?", answer: "Yes. Use the 'Split All Pages' button to get each page as its own PDF, downloaded together in a ZIP file." },
+        { question: "How do I extract specific pages from a PDF?", answer: "Open the PDF, then click the page thumbnails you want, or switch to Page Range and type a range like 1-3, 5, 7-10. Click Extract and download the new PDF. It contains only those pages, in page order." },
+        { question: "Can I split every page into a separate file?", answer: "Yes. Use the Split All Pages button to get each page as its own PDF, downloaded together in one ZIP file." },
+        { question: "Does splitting a PDF reduce its quality?", answer: "No. Pages are copied into the new file as they are. Text stays selectable and images are not recompressed." },
+        { question: "Is my PDF uploaded to a server?", answer: "No. The PDF is split inside your browser and never leaves your device. The tool is free with no signup and adds no watermark. PDFs up to 100 MB are accepted." },
+        { question: "Can I split a password-protected PDF?", answer: "If the PDF needs a password to open, remove it first with the PDF Unlock tool. You must know the password. Then split the unlocked copy." },
       ]}
     >
       {!file ? (
@@ -366,14 +371,31 @@ export default function SplitPDF() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Split PDF Files Online
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to split a PDF or extract pages
+        </h2>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop a PDF on the box above, or click it to browse. The file opens in your browser and is not uploaded.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click the page thumbnails you want to keep. Or switch to Page Range and type pages such as 1-3, 5, 7-10.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Extract to build one new PDF from those pages. Or click Split All Pages to get every page as its own PDF in a ZIP file.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Download the result. Your original PDF is not changed.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          When extracting pages helps
         </h2>
         <p>
-          Upload your PDF and visually select which pages to extract. Click individual pages in the
-          thumbnail grid, or use the range input for precise control (e.g. &quot;1-3, 5, 7-10&quot;).
-          Use &quot;Split All Pages&quot; to get every page as a separate PDF in a ZIP file. All processing
-          happens locally in your browser — your files are never uploaded to any server.
+          Many upload forms ask for a single page, such as one certificate or one ID page, and set a small size
+          limit. Extract only that page here. Fewer pages also means a sharper result when you then use{" "}
+          <Link href="/compress-pdf-to-100kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress PDF to 100KB</Link>,{" "}
+          <Link href="/compress-pdf-to-200kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>200KB</Link> or{" "}
+          <Link href="/compress-pdf-to-500kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>500KB</Link>.
+        </p>
+        <p style={{ marginTop: "0.75rem" }}>
+          For a longer walkthrough, read{" "}
+          <Link href="/blog/how-to-split-pdf-extract-pages" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to split a PDF and extract specific pages</Link>.
+          To put pages from several files back together, use <Link href="/merge-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Merge PDF</Link>. If the PDF
+          needs a password to open, remove it first with <Link href="/pdf-unlock" style={{ color: "var(--primary)", textDecoration: "underline" }}>PDF Unlock</Link>.
         </p>
       </section>
     </ToolLayout>

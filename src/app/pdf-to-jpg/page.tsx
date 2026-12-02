@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { parsePageRange } from "@/lib/pageRange";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize } from "@/utils/fileValidation";
@@ -205,12 +206,16 @@ export default function PDFtoJPG() {
     <ErrorBoundary>
     <ToolLayout
       slug="pdf-to-jpg"
-      title="PDF to JPG / PNG"
-      description="Convert PDF pages to high-quality JPG or PNG images. Choose resolution, quality, and page range."
+      title="PDF to JPG Converter (PDF to Image)"
+      description="Convert PDF pages to JPG or PNG images in your browser. Choose the pages, resolution and quality. Free, no signup, nothing uploaded."
+      related={["jpg-to-pdf", "image-compressor", "split-pdf"]}
+      guides={["file-type-not-accepted-upload-fix"]}
       faqs={[
-        { question: "Should I choose JPG or PNG?", answer: "JPG is best for photos and general use — smaller files with great quality. PNG is ideal when you need transparency or pixel-perfect text." },
-        { question: "What resolution should I use?", answer: "2x (default) works well for most uses. Use 3x for print-quality images or 1x for smaller file sizes." },
-        { question: "Can I convert specific pages only?", answer: "Yes. Switch to 'Custom Range' and enter page numbers like '1-3, 5' to convert only the pages you need." },
+        { question: "Is PDF to image the same as PDF to JPG?", answer: "Yes. A JPG is an image file, the same kind of file a phone camera saves. This tool turns each PDF page into one image, as a JPG or a PNG." },
+        { question: "Should I choose JPG or PNG?", answer: "JPG gives smaller files and is accepted almost everywhere, so it is the best choice for photos and most upload forms. PNG is lossless, so small text and line art stay crisp, but the files are larger." },
+        { question: "What resolution should I use?", answer: "2x is the default and suits most uses. An A4 page comes out at about 1190 x 1684 pixels. Use 3x for a sharper image you can zoom into or print, or 1x for the smallest file." },
+        { question: "Can I convert specific pages only?", answer: "Yes. Switch to Custom Range and enter page numbers like 1-3, 5 to convert only the pages you need." },
+        { question: "Is my PDF uploaded, and is it free?", answer: "The PDF is converted inside your browser and never leaves your device. The tool is free with no signup and adds no watermark. The site is paid for by ads. PDFs up to 100 MB are accepted." },
       ]}
     >
       {sizeWarning && (
@@ -390,14 +395,33 @@ export default function PDFtoJPG() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Convert PDF to Images
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to convert a PDF to JPG images
+        </h2>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop a PDF on the box above, or click it to browse. The file opens in your browser and is not uploaded.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Choose JPG or PNG, then a resolution of 1x, 2x or 3x. For JPG you can also set the quality.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Keep All Pages, or switch to Custom Range and type the pages you want, such as 1-3, 5.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Convert. Download one image at a time, or all of them in a single ZIP file.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
         </h2>
         <p>
-          Upload a PDF and choose your output format (JPG or PNG), resolution (1x, 2x, 3x), and quality.
-          Select specific pages or convert the entire document. Download individual images or get them all
-          in a ZIP file. Perfect for presentations, social media, or archiving. All processing happens
-          in your browser — your files stay private.
+          Each page becomes one picture of the whole page. The tool does not pull out the separate photos placed
+          inside a PDF. Text in the images is no longer selectable, so keep the original PDF.
+        </p>
+        <p style={{ marginTop: "0.75rem" }}>
+          Password-protected PDFs need the password removed first. If you know the password, use{" "}
+          <Link href="/pdf-unlock" style={{ color: "var(--primary)", textDecoration: "underline" }}>PDF Unlock</Link>, then convert the unlocked copy here.
+        </p>
+        <p style={{ marginTop: "0.75rem" }}>
+          Does a form want a JPG under a size limit? Convert the page here, then use{" "}
+          <Link href="/compress-image-to-100kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress Image to 100KB</Link> or{" "}
+          <Link href="/compress-image-to-50kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>50KB</Link>. To go the other way, use{" "}
+          <Link href="/jpg-to-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>JPG to PDF</Link>. If an upload form keeps rejecting your file, see{" "}
+          <Link href="/blog/file-type-not-accepted-upload-fix" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to fix a &quot;file type not accepted&quot; error</Link>.
         </p>
       </section>
     </ToolLayout>

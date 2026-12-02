@@ -10,7 +10,7 @@ import { DEFAULT_OG_IMAGES } from "@/lib/site";
 export function sizeMetadata(kb: number): Metadata {
   const page = getSizePage(kb)!;
   const content = imageSizeContent[kb];
-  const title = `Compress Image to ${kb}KB Online Free`;
+  const title = `Compress Image to ${kb}KB Online Free, No Upload`;
   const description = content.metaDescription;
   return {
     title,
@@ -55,6 +55,18 @@ export default function SizeLandingPage({ kb }: { kb: number }) {
       <TargetSizeCompressor defaultKb={kb} />
 
       <section style={{ marginTop: "2rem", lineHeight: 1.75, color: "var(--muted)", fontSize: "0.95rem" }}>
+        <h2 style={h2}>How to compress an image to {kb}KB</h2>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Check that the target size box above says {kb} KB. If your form also asks for exact pixel dimensions, enter the width and height.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Drop a JPG, PNG or WebP image on the box, or tap it to choose one. The image stays on your device.</li>
+          <li style={{ marginBottom: "0.35rem" }}>The tool finds the highest JPG quality that fits under {kb}KB. If that quality would be too low, it makes the picture smaller in steps instead.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Check the preview, file size and dimensions, then press Download JPG.</li>
+        </ol>
+        <p style={{ marginTop: "0.75rem" }}>
+          The result is always a JPG. iPhone HEIC photos cannot be read here, so convert them
+          with <Link href="/heic-to-jpg" style={{ color: "var(--primary)", textDecoration: "underline" }}>HEIC to JPG</Link> first.
+        </p>
+
         <h2 style={h2}>What to expect at {kb}KB</h2>
         <p>{content.expect}</p>
 

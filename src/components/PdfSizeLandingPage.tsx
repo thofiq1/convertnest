@@ -10,7 +10,7 @@ import { DEFAULT_OG_IMAGES } from "@/lib/site";
 export function pdfSizeMetadata(kb: number): Metadata {
   const page = getPdfSizePage(kb)!;
   const content = pdfSizeContent[kb];
-  const title = `Compress PDF to ${kb}KB Online Free`;
+  const title = `Compress PDF to ${kb}KB Online Free, No Upload`;
   const description = content.metaDescription;
   return {
     title,
@@ -58,6 +58,20 @@ export default function PdfSizeLandingPage({ kb }: { kb: number }) {
       <PdfTargetSizeCompressor defaultKb={kb} />
 
       <section style={{ marginTop: "2rem", lineHeight: 1.75, color: "var(--muted)", fontSize: "0.95rem" }}>
+        <h2 style={h2}>How to compress a PDF to {kb}KB</h2>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Check that the target size box above says {kb} KB. You can type any other limit from 20 KB up.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Drop your PDF on the box, or tap it to choose a file. PDFs of up to 60 pages and 100MB work. The file stays on your device.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Wait while the tool tests different resolutions and quality levels. It keeps the sharpest version that fits under {kb}KB.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Check the size shown, then press Download PDF. If your file cannot reach {kb}KB, the tool shows the smallest size it got to.</li>
+        </ol>
+        <p style={{ marginTop: "0.75rem" }}>
+          A PDF that is already under {kb}KB is passed through unchanged. Otherwise each page is rebuilt as an image, so text in
+          the result cannot be selected or searched. Keep your original file. If you do not need an exact limit,
+          the <Link href="/compress-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>standard PDF compressor</Link> may
+          be a better fit.
+        </p>
+
         <h2 style={h2}>What to expect at {kb}KB</h2>
         <p>{content.expect}</p>
 

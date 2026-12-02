@@ -66,6 +66,7 @@ export default function ToolLayout({ title, description, slug, children, faqs, r
 
       {/* Breadcrumb */}
       <nav
+        aria-label="Breadcrumb"
         style={{
           display: "flex",
           alignItems: "center",

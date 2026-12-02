@@ -68,10 +68,12 @@ export default function WordToPdfBlogPost() {
             <Link href="/word-to-pdf" style={{ color: "var(--primary)" }}>
               Word to PDF
             </Link>{" "}
-            converter handles the conversion directly in your browser. Drop in
-            your .docx file, and it produces a PDF that faithfully preserves
-            your formatting. No signup, no watermark, and no file size limit for
-            typical documents. Because processing happens on your device, your
+            converter works directly in your browser. Drop in your .docx file
+            (up to 50MB), check the preview, then save it as a PDF from your
+            browser&rsquo;s print dialog. Headings, lists, tables, links and
+            images carry over. Original fonts, columns, headers and footers do
+            not, so a heavily designed document can look different. No signup
+            and no watermark. Because processing happens on your device, your
             document content stays private — it never gets uploaded to a server.
           </P>
           <P>
