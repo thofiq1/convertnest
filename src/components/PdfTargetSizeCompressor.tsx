@@ -265,7 +265,7 @@ export default function PdfTargetSizeCompressor({ defaultKb }: { defaultKb: numb
           </a>
           {outcome.keptOriginal && !outcome.reachedTarget && (
             <p style={{ color: "var(--muted)", fontSize: "0.85rem", marginBottom: "0.75rem" }}>
-              This PDF is mostly text, which is already compact — squeezing it further would make the file bigger, not smaller. The download below is your original file. Try a larger target, or <Link href="/split-pdf" style={{ color: "var(--primary)" }}>split it</Link> into parts.
+              This PDF is mostly text, which is already compact — squeezing it further would make the file bigger, not smaller. The download above is your original file. Try a larger target, or <Link href="/split-pdf" style={{ color: "var(--primary)" }}>split it</Link> into parts.
             </p>
           )}
           {!outcome.keptOriginal && (

@@ -23,6 +23,12 @@ interface ImageResult {
   error: string | null;
 }
 
+function savedLabel(original: number, compressed: number): string {
+  if (original <= 0) return "0% saved";
+  const pct = Math.round((1 - compressed / original) * 100);
+  return pct >= 0 ? `${pct}% saved` : `${-pct}% larger`;
+}
+
 export default function ImageCompressor() {
   const [images, setImages] = useState<ImageResult[]>([]);
   const [quality, setQuality] = useState(75);
@@ -363,7 +369,7 @@ export default function ImageCompressor() {
                   {formatSize(totalCompressed)}
                 </span>
                 <span style={{ color: "var(--muted)", marginLeft: "0.3rem" }}>
-                  ({totalOriginal > 0 ? Math.round((1 - totalCompressed / totalOriginal) * 100) : 0}% saved)
+                  ({savedLabel(totalOriginal, totalCompressed)})
                 </span>
               </div>
             )}
@@ -408,7 +414,7 @@ export default function ImageCompressor() {
                           marginLeft: "0.4rem", fontWeight: 600,
                           color: img.compressedSize < img.originalSize ? "#22c55e" : "#ef4444",
                         }}>
-                          {img.originalSize > 0 ? Math.round((1 - img.compressedSize / img.originalSize) * 100) : 0}% saved
+                          {savedLabel(img.originalSize, img.compressedSize)}
                         </span>
                       </>
                     )}
