@@ -286,6 +286,7 @@ export const examPages: ExamPage[] = [
       { item: "Foreign-language documents", spec: "Upload an English translation with the original" },
       { item: "File names", spec: "English letters, numbers, spaces, periods, hyphens, underscores and parentheses (USCIS webinar)" },
       { item: "Photo policy since 12 December 2025", spec: "USCIS: \"self-submitted photos will no longer be accepted.\" Check the current Form I-765 instructions before you upload one" },
+      { item: "Photo condition (USCIS alert on the Form I-765 page)", spec: "Photos \"must be unmounted and unretouched\", meaning not edited or digitally enhanced. This tool only crops and resizes; it does not retouch" },
       { item: "Photo size, if you are asked for one", spec: "Passport-style, 2 × 2 inches (51 × 51 mm), white or off-white background (State Department passport photo rules)" },
     ],
     sources: [
@@ -312,7 +313,7 @@ export const examPages: ExamPage[] = [
     ],
     verified: "File types, the 6MB limit and the December 2025 photo announcement checked December 2026",
     caveat:
-      "The photo rule changed in December 2025. USCIS announced on 12 December 2025 that self-submitted photos will no longer be accepted and that only photos taken by USCIS or other authorized entities will be used. When we checked in December 2026 we could not confirm from USCIS whether the online Form I-765 still asks for a photo upload, so follow the current Form I-765 instructions and what the online form shows you. USCIS may schedule a biometrics appointment and take your photo there. The 600 × 600 and 1200 × 1200 pixel sizes are our choice for a 2 × 2 inch photo, not a USCIS rule. Which documents your category needs is set by the form instructions; your school's DSO can help. This page is general information.",
+      "The photo rule changed in December 2025. USCIS announced on 12 December 2025 that self-submitted photos will no longer be accepted and that only photos taken by USCIS or other authorized entities will be used. On 2 December 2026 the USCIS Form I-765 page (last updated 12/01/2026) still listed form edition 08/21/25 and carried an alert that submitted photos must be unmounted and unretouched, meaning not edited or digitally enhanced. We could not open the instructions themselves to read the photo section, so follow the current Form I-765 instructions and what the online form shows you. USCIS may schedule a biometrics appointment and take your photo there. The 600 × 600 and 1200 × 1200 pixel sizes are our choice for a 2 × 2 inch photo, not a USCIS rule. Which documents your category needs is set by the form instructions; your school's DSO can help. This page is general information.",
     steps: [
       "Scan or photograph each document (I-20, I-94, passport, earlier EAD, degree evidence). Make sure all the text is readable.",
       "Check each file is a PDF, JPG, JPEG, TIF or TIFF and is not larger than 6MB. If it is too big, compress it with the tools linked below.",
@@ -334,7 +335,7 @@ export const examPages: ExamPage[] = [
       {
         question: "Do I still upload a photo with the online I-765 for OPT?",
         answer:
-          "We could not confirm this from USCIS in December 2026. USCIS announced on 12 December 2025 that self-submitted photos will no longer be accepted. University international offices reported in early 2026 that the Form I-765 instructions still asked for photos at that time. Follow the current Form I-765 instructions and what the online form asks you for.",
+          "We could not read the instructions' photo section ourselves. On 2 December 2026 the USCIS Form I-765 page still listed form edition 08/21/25 and reminded applicants that photos must be unmounted and unretouched. USCIS announced on 12 December 2025 that self-submitted photos will no longer be accepted. University international offices reported in early 2026 that the Form I-765 instructions still asked for photos at that time. Follow the current Form I-765 instructions and what the online form asks you for.",
       },
       {
         question: "Will USCIS take my photo at a biometrics appointment?",
