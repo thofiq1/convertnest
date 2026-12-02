@@ -401,6 +401,39 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "uscis-i-765-opt-photo-document-resizer",
     relatedToolName: "OPT / I-765 Photo and File Tool",
   },
+  {
+    slug: "how-to-compress-image-to-200kb",
+    title: "How to Compress an Image to 200KB for Forms and Email",
+    description:
+      "Get a photo or document picture under 200KB as a JPG. Free, in your browser, with real test results and advice on when a PDF is the better choice.",
+    date: "2026-11-26",
+    readTime: "4 min read",
+    keywords: ["compress image to 200kb", "reduce image size to 200kb", "photo under 200kb", "jpg 200kb"],
+    relatedTool: "compress-image-to-200kb",
+    relatedToolName: "Compress Image to 200KB",
+  },
+  {
+    slug: "how-to-compress-pdf-to-300kb",
+    title: "How to Compress a PDF to 300KB for Applications and Visa Forms",
+    description:
+      "Get a scanned PDF under 300KB. How many pages fit, what you give up, and what to do when it won't fit. Free and private, in your browser.",
+    date: "2026-11-26",
+    readTime: "4 min read",
+    keywords: ["compress pdf to 300kb", "reduce pdf size to 300kb", "pdf under 300kb", "pdf size reducer 300kb"],
+    relatedTool: "compress-pdf-to-300kb",
+    relatedToolName: "Compress PDF to 300KB",
+  },
+  {
+    slug: "file-type-not-accepted-upload-fix",
+    title: "“File Type Not Accepted”: How to Fix an Upload Form That Rejects Your File",
+    description:
+      "Why a form rejects HEIC, WebP, Word or image files, and how to convert each one to the JPG, PNG or PDF it wants. Free tools that run in your browser.",
+    date: "2026-11-26",
+    readTime: "5 min read",
+    keywords: ["file type not accepted", "invalid file format upload", "file format not supported", "convert heic to jpg for upload", "upload form rejects file"],
+    relatedTool: "image-converter",
+    relatedToolName: "Image Converter",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
