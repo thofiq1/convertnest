@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize, isDuplicateFile } from "@/utils/fileValidation";
@@ -240,12 +241,16 @@ export default function ImageCompressor() {
     <ErrorBoundary>
     <ToolLayout
       slug="image-compressor"
-      title="Image Compressor"
-      description="Compress images to reduce file size. Adjust quality, resize, and convert formats — all in your browser."
+      title="Image Compressor (Compress JPG, PNG, WebP)"
+      description="Make JPG, PNG and WebP images smaller. Set the quality, limit the width and choose the output format. Free, no signup, nothing uploaded."
+      related={["image-resizer", "image-converter", "image-crop"]}
+      guides={["how-to-compress-image-to-50kb"]}
       faqs={[
-        { question: "Which image format compresses the most?", answer: "WebP typically produces the smallest files, followed by JPEG. PNG files are larger but preserve transparency and sharp edges." },
-        { question: "Will compression make my images blurry?", answer: "At 70-80% quality, most images look identical to the original. Only at very low quality settings will you notice visible artifacts." },
-        { question: "Can I compress multiple images at once?", answer: "Yes. Upload as many images as you need and download them all at once as a ZIP file." },
+        { question: "Which format gives the smallest file?", answer: "WebP usually gives the smallest file, then JPEG. PNG files are larger because PNG does not throw away any detail. Check that the place you are sending the image accepts WebP before you choose it." },
+        { question: "Will compression make my image blurry?", answer: "At 70 to 80 percent quality most photos still look fine at normal size. At low settings you will see blocky areas and soft edges. Compare the result with your original before you use it." },
+        { question: "Why did my PNG not get smaller?", answer: "With Keep Original, a PNG is saved again as a PNG, and the quality slider has no effect on PNG. Choose JPEG or WebP as the output format, or set a Max Width, to make it smaller. If nothing is saved, the tool returns your original file." },
+        { question: "Can I compress several images at once?", answer: "Yes. Add as many images as you need. The same settings apply to all of them, and you can download each file or all of them in one ZIP." },
+        { question: "Is it free, and are my images uploaded?", answer: "The images are compressed inside your browser and never leave your device. The tool is free with no signup and adds no watermark. The site is paid for by ads. Each image can be up to 50 MB." },
       ]}
     >
       {sizeWarnings.length > 0 && (
@@ -433,22 +438,22 @@ export default function ImageCompressor() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Compress Images Online
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to compress an image
         </h2>
-        <p>
-          Upload your images and adjust the quality slider to control compression. Set a maximum width to
-          resize large images, and optionally convert to JPEG or WebP for better compression. Each image
-          shows the size reduction achieved. Download individually or all at once as a ZIP file. All
-          processing happens in your browser — your images stay private.
-        </p>
-        <p style={{ marginTop: "0.75rem" }}>
-          Need to hit an exact upload limit? Compress to a target size:{" "}
-          <a href="/compress-image-to-20kb" style={{ color: "var(--primary)" }}>20KB</a> ·{" "}
-          <a href="/compress-image-to-50kb" style={{ color: "var(--primary)" }}>50KB</a> ·{" "}
-          <a href="/compress-image-to-100kb" style={{ color: "var(--primary)" }}>100KB</a> ·{" "}
-          <a href="/compress-image-to-200kb" style={{ color: "var(--primary)" }}>200KB</a>
-        </p>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop your images on the box above, or click it to browse. They are compressed in your browser right away at 75% quality.</li>
+          <li style={{ marginBottom: "0.35rem" }}>To change the result, move the Quality slider (10% to 100%), pick a Max Width, or choose JPEG or WebP as the Output Format.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Re-compress with new settings. Each image shows its size before and after.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Download one image, or all of them in a single ZIP file.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
+        </h2>
+        <p>Keep Original saves a PNG as a PNG and a WebP as a WebP. Every other type, such as BMP or GIF, is saved as a JPG. The quality slider works for JPEG and WebP only. A PNG is saved without loss, so it often does not shrink unless you also set a Max Width or switch the output to JPEG or WebP.</p>
+        <p style={{ marginTop: "0.75rem" }}>If compressing does not make a file smaller, the tool gives you back the original instead. JPEG cannot store transparency, so transparent areas become white when the output is JPEG. Max Width only makes wide images narrower. It never enlarges a small image. Images that are saved again lose their EXIF data, such as the camera model and GPS location.</p>
+        <p style={{ marginTop: "0.75rem" }}>This tool works by quality, not by a target size. If a form asks for a file under a fixed limit, use <Link href="/compress-image-to-20kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress Image to 20KB</Link>, <Link href="/compress-image-to-50kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>50KB</Link>, <Link href="/compress-image-to-100kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>100KB</Link> or <Link href="/compress-image-to-200kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>200KB</Link>. To set exact pixel dimensions, use the <Link href="/image-resizer" style={{ color: "var(--primary)", textDecoration: "underline" }}>Image Resizer</Link>. iPhone HEIC photos need <Link href="/heic-to-jpg" style={{ color: "var(--primary)", textDecoration: "underline" }}>HEIC to JPG</Link> first. For website images, read <Link href="/blog/how-to-reduce-image-size-for-website" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to reduce image size for your website</Link>.</p>
       </section>
     </ToolLayout>
     </ErrorBoundary>

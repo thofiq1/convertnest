@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from "react";
 import { loadPdf } from "@/lib/pdfOpen";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize, isDuplicateFile } from "@/utils/fileValidation";
@@ -194,13 +195,15 @@ export default function MergePDF() {
     <ErrorBoundary fallbackMessage="The PDF merger encountered an error. Please refresh and try again.">
     <ToolLayout
       slug="merge-pdf"
-      title="Merge PDF"
-      description="Combine multiple PDF files into one. Drag to reorder pages before merging — completely free."
+      title="Merge PDF Files (Combine PDF)"
+      description="Combine two or more PDF files into one. Drag the files into the order you want, then merge. Free, no signup, nothing uploaded."
+      related={["split-pdf", "compress-pdf", "pdf-page-numbers"]}
       faqs={[
-        { question: "Can I reorder files before merging?", answer: "Yes. Drag and drop your files into any order before merging. Files are combined from top to bottom." },
-        { question: "Will merging reduce the quality of my PDFs?", answer: "No. Merging copies original pages without recompression, so quality stays identical to the source files." },
-        { question: "Do fillable form fields survive merging?", answer: "Yes. Fillable fields and the values already typed into them are kept, so the merged PDF can still be filled in." },
-        { question: "Can I merge password-protected PDFs?", answer: "You need to remove the password first. Use FitTheFile's PDF Unlock tool, then merge the unprotected files." },
+        { question: "Can I change the order before merging?", answer: "Yes. Drag the files in the list into any order. They are joined from top to bottom. The tool moves whole files, not single pages." },
+        { question: "Will merging reduce the quality of my PDFs?", answer: "No. Pages are copied as they are, without being compressed again, so text stays selectable and images keep their quality." },
+        { question: "Do fillable form fields survive merging?", answer: "In most cases, yes. The tool carries fillable fields and the values typed into them into the merged file. Open the result and check the fields, because unusual forms may not carry over fully." },
+        { question: "Can I merge password-protected PDFs?", answer: "A PDF that needs a password to open must be unlocked first with PDF Unlock, using the password you know. A PDF that opens normally but has printing or editing restrictions can be merged as it is." },
+        { question: "Is there a limit, and are my files uploaded?", answer: "Each PDF can be up to 100 MB. There is no fixed limit on the number of files, but very large jobs depend on the memory of your device. Everything runs in your browser, so the files are never uploaded. The tool is free with no signup, and the site is paid for by ads." },
       ]}
     >
       <div data-dropzone="true"
@@ -330,15 +333,23 @@ export default function MergePDF() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Merge PDF Files Online
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to merge PDF files
         </h2>
-        <p>
-          Select or drag and drop the PDF files you want to combine. Drag them to reorder — files merge from
-          top to bottom. Each file shows a thumbnail preview so you can verify the right documents are included.
-          Click Merge and download your combined PDF. All processing happens in your browser — your files
-          never leave your device.
-        </p>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop two or more PDFs on the box above, or click it to browse. The files open in your browser and are not uploaded.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Check the list. Each file shows a small preview of its first page, its size and its page count.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Drag the files into the order you want. They are joined from top to bottom.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Merge, then Download Merged PDF. The file is named after the first PDF in the list.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
+        </h2>
+        <p>The tool joins whole files. It does not reorder or remove single pages. To leave pages out, cut them first with <Link href="/split-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Split PDF</Link>, then merge the parts you need.</p>
+        <p style={{ marginTop: "0.75rem" }}>Pages are copied without being compressed again, so the merged file is about as large as all the files together. If it is too big to upload or email, run it through <Link href="/compress-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress PDF</Link>. Bookmarks (the outline panel) from the original files are not carried into the merged PDF.</p>
+        <p style={{ marginTop: "0.75rem" }}>The same file cannot be added twice. A PDF that needs a password to open will stop the merge with a message. Unlock it with <Link href="/pdf-unlock" style={{ color: "var(--primary)", textDecoration: "underline" }}>PDF Unlock</Link> first, using the password you know.</p>
+        <p style={{ marginTop: "0.75rem" }}>Want the pages numbered after joining? Use <Link href="/pdf-page-numbers" style={{ color: "var(--primary)", textDecoration: "underline" }}>PDF Page Numbers</Link>. For a longer walk-through, read <Link href="/blog/how-to-merge-pdf-files-free" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to merge PDF files into one</Link>.</p>
       </section>
     </ToolLayout>
     </ErrorBoundary>

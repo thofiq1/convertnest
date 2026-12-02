@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize, isDuplicateFile } from "@/utils/fileValidation";
@@ -250,12 +251,14 @@ export default function HeicToJpg() {
     <ToolLayout
       slug="heic-to-jpg"
       title="HEIC to JPG Converter"
-      description="Convert iPhone HEIC photos to JPG or PNG format. Free online converter — no upload needed."
+      description="Convert iPhone HEIC and HEIF photos to JPG or PNG in your browser. Convert one photo or many at once. Free, no signup, nothing uploaded."
+      related={["image-compressor", "image-converter", "jpg-to-pdf"]}
       faqs={[
-        { question: "Why won't my HEIC photo open on Windows or a website?", answer: "HEIC is the default iPhone photo format, but many apps, websites and upload forms only accept JPG or PNG. Converting to JPG gives you a file that opens almost everywhere." },
-        { question: "Does it work in Chrome, Firefox and Edge?", answer: "Yes. If your browser can't decode HEIC by itself, the tool loads a built-in HEIC decoder and converts the photo in your browser instead." },
-        { question: "Should I pick JPG or PNG?", answer: "JPG gives smaller files and is accepted almost everywhere; use the quality slider to trade size for detail. PNG keeps full detail but files are usually much larger." },
-        { question: "Can I convert several photos at once?", answer: "Yes. Add multiple .heic or .heif files and download them one by one or together as a ZIP file." },
+        { question: "Why will my HEIC photo not open on Windows or a website?", answer: "HEIC is the format iPhones use for photos by default. Many apps, websites and upload forms only accept JPG or PNG. Converting to JPG gives you a file that opens almost everywhere." },
+        { question: "Does it work in Chrome, Firefox and Edge?", answer: "Yes. If your browser cannot read HEIC by itself, the tool loads a HEIC decoder and converts the photo in your browser. Your photo is still not uploaded." },
+        { question: "Should I pick JPG or PNG?", answer: "JPG gives smaller files and is accepted almost everywhere. Use the quality slider to trade size for detail. PNG keeps every detail of the converted picture, but the files are usually much larger." },
+        { question: "Can I convert several photos at once?", answer: "Yes. Add many .heic or .heif files and download them one by one or together as a ZIP file. Each photo can be up to 50 MB." },
+        { question: "Does the JPG keep the date and location of the photo?", answer: "No. The converted file holds the picture only. EXIF data such as the date taken, camera model and GPS location is not copied. Keep the original HEIC if you need that information." },
       ]}
     >
       {sizeWarnings.length > 0 && (
@@ -421,22 +424,21 @@ export default function HeicToJpg() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Convert HEIC to JPG Online
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to convert HEIC to JPG
         </h2>
-        <p>
-          HEIC (High Efficiency Image Container) is the default photo format on iPhones. While it produces
-          smaller files with great quality, many apps and websites don&apos;t support it. Upload your .heic or
-          .heif files and convert them to JPG or PNG instantly. Choose JPG for the best compatibility and
-          smallest size, or PNG for lossless quality. Adjust the quality slider when converting to JPG to
-          control file size. All processing happens in your browser &mdash; your photos are never uploaded to
-          any server.
-        </p>
-        <p style={{ marginTop: "0.5rem" }}>
-          <strong>Browser compatibility:</strong> If your browser can decode HEIC on its own (for example
-          Safari), the tool uses that. Otherwise it loads a built-in HEIC decoder, so conversion also works
-          in Chrome, Firefox and Edge.
-        </p>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop your .heic or .heif photos on the box above, or click it to browse. They are converted in your browser right away, to JPG at 90% quality.</li>
+          <li style={{ marginBottom: "0.35rem" }}>To change the result, choose PNG, or move the Quality slider for JPG (10% to 100%), then click Re-convert with new settings.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Download one photo, or all of them in a single ZIP file. Each file keeps its name with the new ending.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
+        </h2>
+        <p>Only .heic and .heif files are accepted here. Other image types are refused with a message. To change a PNG, WebP or other image, use the <Link href="/image-converter" style={{ color: "var(--primary)", textDecoration: "underline" }}>Image Converter</Link>.</p>
+        <p style={{ marginTop: "0.75rem" }}>Safari can read HEIC by itself. Chrome, Firefox and Edge usually cannot, so the tool loads a decoder into the page. This can take longer, mostly on large photos or older devices. The converted picture has no EXIF data, so the date taken and the location are not kept. If one HEIC file holds several pictures, you get a single picture from it.</p>
+        <p style={{ marginTop: "0.75rem" }}>A JPG made from a phone photo is often several MB. If a form has a limit, shrink it with the <Link href="/image-compressor" style={{ color: "var(--primary)", textDecoration: "underline" }}>Image Compressor</Link> or <Link href="/compress-image-to-100kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress Image to 100KB</Link>. To put the photos into one document, use <Link href="/jpg-to-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>JPG to PDF</Link> after converting. To learn how the two formats differ, read <Link href="/blog/heic-vs-jpg-difference-how-to-convert" style={{ color: "var(--primary)", textDecoration: "underline" }}>HEIC vs JPG</Link>.</p>
       </section>
     </ToolLayout>
     </ErrorBoundary>

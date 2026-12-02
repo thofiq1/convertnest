@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { loadPdf } from "@/lib/pdfOpen";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize } from "@/utils/fileValidation";
@@ -155,13 +156,15 @@ export default function RotatePDF() {
   return (
     <ToolLayout
       slug="rotate-pdf"
-      title="Rotate PDF"
-      description="Rotate individual pages or all pages at once. Preview rotations before applying."
+      title="Rotate PDF Pages"
+      description="Rotate one page or every page of a PDF and save the file the right way up. Free, no signup, nothing uploaded."
+      related={["split-pdf", "merge-pdf", "pdf-page-numbers"]}
       faqs={[
-        { question: "Can I rotate only some pages?", answer: "Yes. Rotate any page left or right individually, or use Rotate All to turn every page at once." },
-        { question: "Does rotating reduce quality?", answer: "No. The tool changes each page's rotation setting and doesn't re-render or recompress page content, so text and images stay as they were." },
-        { question: "Why are my scanned pages sideways?", answer: "Scanners and phone apps sometimes save the wrong orientation. Rotate the affected pages here and download the corrected PDF." },
-        { question: "Can I rotate a password-protected PDF?", answer: "Remove the password first with the Unlock PDF tool, then rotate the pages." },
+        { question: "Can I rotate only some pages?", answer: "Yes. Each page has its own left and right buttons. Use the Rotate All buttons to turn every page at once." },
+        { question: "How do I turn a page upside down (180 degrees)?", answer: "Click the same rotate button twice. Each click turns the page 90 degrees." },
+        { question: "Does rotating reduce quality?", answer: "No. The tool only changes the rotation setting of each page. It does not redraw or compress the page, so text stays selectable and images stay as they were." },
+        { question: "Is the rotation saved for good?", answer: "Yes. The rotation is written into the downloaded PDF, so the pages open the right way up in any PDF viewer. Your original file is not changed." },
+        { question: "Can I rotate a password-protected PDF?", answer: "A PDF that needs a password to open must be unlocked first with PDF Unlock, using the password you know. Then rotate the unlocked copy." },
       ]}
     >
       {!file ? (
@@ -304,15 +307,22 @@ export default function RotatePDF() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Rotate PDF Pages Online
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to rotate PDF pages
         </h2>
-        <p>
-          Upload your PDF and see thumbnail previews of every page. Rotate individual pages left or right,
-          or use the &quot;Rotate All&quot; buttons to fix an entire document at once. The preview updates
-          in real-time so you can verify your changes before downloading. All processing happens locally
-          in your browser — your files stay private.
-        </p>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop a PDF on the box above, or click it to browse. The file opens in your browser and is not uploaded.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Wait for the small page previews. Use the left and right buttons under a page to turn it 90 degrees per click, or use Rotate All for every page.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Check the previews. Click Reset All if you want to start again.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Apply Rotation, then Download Rotated PDF. The new file has -rotated at the end of its name.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
+        </h2>
+        <p>The tool works on one PDF at a time, up to 100 MB. It makes a preview of every page, so a long file needs a moment to load. Rotation is done in steps of 90 degrees. It cannot straighten a scan that is tilted by a few degrees.</p>
+        <p style={{ marginTop: "0.75rem" }}>Only the rotation changes. Pages are not deleted, reordered or compressed. To remove or pull out pages, use <Link href="/split-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Split PDF</Link>. To join several files, use <Link href="/merge-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Merge PDF</Link>.</p>
+        <p style={{ marginTop: "0.75rem" }}>A PDF that needs a password to open is refused with a message. If you know the password, use <Link href="/pdf-unlock" style={{ color: "var(--primary)", textDecoration: "underline" }}>PDF Unlock</Link> first. For more help with sideways scans, read <Link href="/blog/how-to-rotate-pdf-pages" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to rotate PDF pages and save the file the right way up</Link>.</p>
       </section>
     </ToolLayout>
   );

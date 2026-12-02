@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGES } from "@/lib/site";
 
+const title = "HEIC to JPG Converter Free: iPhone Photo to JPG";
+const description =
+  "Convert iPhone HEIC photos to JPG or PNG free in your browser. Convert many at once and download a ZIP. No upload, no signup. Works in Chrome too.";
+
 export const metadata: Metadata = {
-  title: "HEIC to JPG Converter Free — iPhone Photos",
-  description:
-    "Convert iPhone HEIC photos to JPG or PNG format online for free. Batch convert multiple files at once. No signup. Works in your browser.",
+  title,
+  description,
   keywords: ["heic to jpg", "convert heic to jpeg", "iphone photo converter", "heic converter free", "heic to png"],
   openGraph: {
     images: DEFAULT_OG_IMAGES,
-    title: "HEIC to JPG Converter Free — iPhone Photos",
-    description: "Convert iPhone HEIC photos to JPG or PNG format online for free. No signup required.",
+    title,
+    description,
     url: "/heic-to-jpg",
     siteName: "FitTheFile",
     type: "website",

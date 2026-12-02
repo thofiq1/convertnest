@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize, isDuplicateFile } from "@/utils/fileValidation";
@@ -159,12 +160,16 @@ export default function CompressPDF() {
     <ErrorBoundary fallbackMessage="The PDF compressor encountered an error. Please refresh and try again.">
     <ToolLayout
       slug="compress-pdf"
-      title="Compress PDF"
-      description="Reduce PDF file size by up to 70% while maintaining quality. Choose your compression level for the perfect balance."
+      title="Compress PDF Online (Reduce PDF Size)"
+      description="Make a PDF smaller in your browser. Pick one of four compression levels and compress one file or several at once. Free, no signup, nothing uploaded."
+      related={["merge-pdf", "split-pdf", "pdf-to-jpg"]}
+      guides={["file-size-too-large-upload-fix"]}
       faqs={[
-        { question: "How much can I reduce my PDF size?", answer: "Most PDFs can be compressed by 50-80%. The exact reduction depends on the content — image-heavy PDFs compress more than text-only ones." },
-        { question: "Will compression affect my PDF quality?", answer: "FitTheFile offers adjustable compression. The default setting reduces size significantly while keeping text sharp and images clear." },
-        { question: "Is there a file size limit?", answer: "FitTheFile handles PDFs up to 100MB. Since processing happens in your browser, speed depends on your device." },
+        { question: "How much smaller will my PDF get?", answer: "It depends on what is inside. Scanned pages and PDFs full of photos usually shrink a lot. A PDF that is mostly typed text may not shrink at all. The tool shows the size before and after, so you can see the real result for your file." },
+        { question: "Which compression level should I choose?", answer: "Start with Recommended (150 DPI). Use High (200 DPI) or Maximum (300 DPI) when the file will be printed or zoomed. Use Minimum Size (100 DPI) when you only need the smallest file and can accept softer text and images." },
+        { question: "Can I still select and search the text after compressing?", answer: "No. Each page is saved again as a picture, so the text can no longer be selected, searched or copied. Links and fillable form fields stop working too. Keep your original file if you need those." },
+        { question: "What if the compressed file is not smaller?", answer: "Then the tool keeps your original file unchanged and marks it Already optimized. You never get a bigger file than you started with." },
+        { question: "Is my PDF uploaded, and is there a size limit?", answer: "The PDF is compressed inside your browser and never leaves your device. The tool is free with no signup and adds no watermark. The site is paid for by ads. Each PDF can be up to 100 MB." },
       ]}
     >
       {/* Quality Preset Selector */}
@@ -453,26 +458,23 @@ export default function CompressPDF() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How PDF Compression Works
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to compress a PDF
         </h2>
-        <p>
-          Our compressor re-saves each page as an optimized image at the resolution and quality you choose.
-          Choose your compression level: <strong>Recommended</strong> often shrinks scanned and image-heavy PDFs substantially with minimal
-          visible quality loss. For print-quality documents, use <strong>Maximum</strong>. For email attachments
-          or web uploads, <strong>Minimum Size</strong> gets the smallest files possible. Because pages become
-          images, text in the result can&apos;t be selected or searched, so keep your original if you need that.
-        </p>
-        <p style={{ marginTop: "0.5rem" }}>
-          Need to hit an exact upload limit? Compress to a target size:{" "}
-          <a href="/compress-pdf-to-100kb" style={{ color: "var(--primary)" }}>100KB</a> ·{" "}
-          <a href="/compress-pdf-to-200kb" style={{ color: "var(--primary)" }}>200KB</a> ·{" "}
-          <a href="/compress-pdf-to-500kb" style={{ color: "var(--primary)" }}>500KB</a>
-        </p>
-        <p style={{ marginTop: "0.5rem" }}>
-          All processing happens entirely in your browser. Your files are never uploaded to any server —
-          your documents stay completely private.
-        </p>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Pick a compression level. Recommended is selected for you. Minimum Size makes the smallest file and Maximum keeps the most detail.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Drop one or more PDFs on the box above, or click it to browse. The files open in your browser and are not uploaded.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Compress. The tool works through the pages one by one, so long files take a little time.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Check the size before and after, then click the download button under each file.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
+        </h2>
+        <p>The tool saves every page again as a JPG picture at the level you chose: 300 DPI for Maximum, 200 DPI for High, 150 DPI for Recommended and 100 DPI for Minimum Size. This works well for scans and photo-heavy PDFs. The cost is that text in the new file cannot be selected, searched or copied, and links and form fields no longer work. Keep your original if you need them.</p>
+        <p style={{ marginTop: "0.75rem" }}>A PDF that is mostly typed text is often small already. If the result would not be smaller, the tool gives you back your original file and marks it Already optimized.</p>
+        <p style={{ marginTop: "0.75rem" }}>A PDF that needs a password to open cannot be compressed here. If you know the password, use <Link href="/pdf-unlock" style={{ color: "var(--primary)", textDecoration: "underline" }}>PDF Unlock</Link> first, then compress the unlocked copy.</p>
+        <p style={{ marginTop: "0.75rem" }}>Do you need to get under an exact upload limit? Use <Link href="/compress-pdf-to-100kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress PDF to 100KB</Link>, <Link href="/compress-pdf-to-200kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>200KB</Link> or <Link href="/compress-pdf-to-500kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>500KB</Link>. If only a few pages matter, <Link href="/split-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>split the PDF</Link> first and compress the smaller file. For more ways to shrink a file, read <Link href="/blog/how-to-compress-pdf-without-losing-quality" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to compress a PDF without losing quality</Link>.</p>
       </section>
     </ToolLayout>
     </ErrorBoundary>

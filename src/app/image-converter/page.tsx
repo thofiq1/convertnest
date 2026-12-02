@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize, isDuplicateFile } from "@/utils/fileValidation";
@@ -211,13 +212,15 @@ export default function ImageConverter() {
     <ErrorBoundary>
     <ToolLayout
       slug="image-converter"
-      title="Image Converter"
-      description="Convert images to JPG, PNG or WebP — including BMP and GIF files. Batch convert with quality control."
+      title="Image Converter (JPG, PNG, WebP)"
+      description="Convert images to JPG, PNG or WebP in your browser, one file or many at once. Free, no signup, nothing uploaded."
+      related={["heic-to-jpg", "image-compressor", "svg-to-png"]}
       faqs={[
-        { question: "Which formats can I convert between?", answer: "You can convert common browser-readable images (such as JPG, PNG and WebP) to JPG, PNG or WebP. Use the quality slider for JPG and WebP to balance size and detail." },
-        { question: "What happens to transparent backgrounds?", answer: "PNG and WebP keep transparency. JPG doesn't support it, so transparent areas are filled with white." },
-        { question: "Can I convert iPhone HEIC photos here?", answer: "Use the HEIC to JPG tool instead; it includes a decoder for iPhone photos that most browsers can't open on their own." },
-        { question: "Can I convert many images at once?", answer: "Yes. Add several images, then download each one or all of them together as a ZIP file." },
+        { question: "Which formats can I convert?", answer: "The tool reads image types your browser can open, such as JPG, PNG, WebP, BMP and GIF. It saves them as JPG, PNG or WebP. For JPG and WebP you can set the quality." },
+        { question: "What happens to transparent backgrounds?", answer: "PNG and WebP keep transparency. JPG cannot store it, so transparent areas are filled with white." },
+        { question: "Can I convert iPhone HEIC photos here?", answer: "Use the HEIC to JPG tool instead. It includes a decoder for iPhone photos, which most browsers cannot open by themselves." },
+        { question: "Can I convert many images at once?", answer: "Yes. Add several images, then download each one or all of them together as a ZIP file. Each image can be up to 50 MB." },
+        { question: "Will converting change the quality?", answer: "PNG keeps every pixel as it is. JPG and WebP are saved at the quality you set (92% at first), which removes a little detail to make the file smaller. Converting a JPG to PNG does not bring back detail that the JPG already lost." },
       ]}
     >
       {sizeWarnings.length > 0 && (
@@ -382,15 +385,22 @@ export default function ImageConverter() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Convert Image Formats Online
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to convert an image to JPG, PNG or WebP
         </h2>
-        <p>
-          Upload images in any format and convert them to JPG, PNG or WebP. For JPG and WebP,
-          adjust the quality slider to balance file size and image quality. Batch convert multiple images
-          at once and download them individually or as a ZIP file. All processing happens in your
-          browser — your images are never uploaded to any server.
-        </p>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop your images on the box above, or click it to browse. They are converted in your browser right away. The first result is PNG.</li>
+          <li style={{ marginBottom: "0.35rem" }}>To get another format, choose JPEG, PNG or WebP under Convert To. For JPEG and WebP you can also move the Quality slider.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Re-convert with new settings. Each image shows its size before and after.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Download one image, or all of them in a single ZIP file.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
+        </h2>
+        <p>The file picker shows every image type, but the tool can only convert formats your browser can open. JPG, PNG, WebP, BMP and GIF work in current browsers. An animated GIF or WebP becomes one still picture. A file the browser cannot read shows an error next to its name. HEIC photos from an iPhone need <Link href="/heic-to-jpg" style={{ color: "var(--primary)", textDecoration: "underline" }}>HEIC to JPG</Link> instead, and SVG files have their own tool, <Link href="/svg-to-png" style={{ color: "var(--primary)", textDecoration: "underline" }}>SVG to PNG</Link>.</p>
+        <p style={{ marginTop: "0.75rem" }}>The picture keeps its pixel size. Only the format changes. Converted files do not keep EXIF data such as the camera model and GPS location. If your browser cannot write WebP, it saves a PNG instead and the download is named .png.</p>
+        <p style={{ marginTop: "0.75rem" }}>Converting a photo to PNG usually makes the file larger, not smaller. To make a file smaller, use the <Link href="/image-compressor" style={{ color: "var(--primary)", textDecoration: "underline" }}>Image Compressor</Link>. To change the pixel size, use the <Link href="/image-resizer" style={{ color: "var(--primary)", textDecoration: "underline" }}>Image Resizer</Link>. Not sure which format to pick? Read <Link href="/blog/how-to-convert-images-between-formats" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to convert images between JPG, PNG and WebP</Link>.</p>
       </section>
     </ToolLayout>
     </ErrorBoundary>

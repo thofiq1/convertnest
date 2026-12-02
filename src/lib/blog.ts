@@ -394,7 +394,7 @@ export const blogPosts: BlogPost[] = [
     slug: "opt-i-765-photo-document-upload-size",
     title: "OPT and STEM OPT: I-765 Photo Size and Document Upload Limits",
     description:
-      "The published USCIS rules for online I-765 uploads: accepted file types, the 6MB limit and the 2 × 2 inch photo, plus free tools to fix files that don't fit.",
+      "USCIS rules for online I-765 uploads: accepted file types, the 6MB limit and the December 2025 photo policy change, plus free tools to fix files.",
     date: "2026-11-26",
     readTime: "5 min read",
     keywords: ["i-765 photo size", "opt photo requirements", "uscis upload file size limit", "stem opt i-765 documents", "uscis 6mb limit"],

@@ -34,10 +34,10 @@ export const metadata: Metadata = {
 const linkStyle = { color: "var(--primary)" };
 
 const faqs = [
-  { q: "What is the file size limit for I-765 uploads?", a: "USCIS's tips for filing online say each evidence file must be no larger than 6MB." },
+  { q: "What is the file size limit for I-765 uploads?", a: "USCIS's tips for filing online say files must not be larger than 6MB. We re-checked that page in December 2026." },
   { q: "Which file types does USCIS accept for online evidence?", a: "PDF, JPG, JPEG, TIF and TIFF, according to USCIS's tips for filing forms online." },
-  { q: "How many pixels should the 2 \u00d7 2 inch photo be?", a: "USCIS gives the size in inches, not pixels. 600 \u00d7 600 pixels is a common choice for a 2 \u00d7 2 inch photo and is what our tool makes by default; that number is our choice, not a USCIS rule." },
-  { q: "Does USCIS still use the photo I upload?", a: "In December 2025 USCIS announced that it will no longer use photos that applicants submit themselves, so it may take your photo at a biometrics appointment. The online form can still ask for an upload, so follow the current form instructions." },
+  { q: "Do I still upload a photo with the online I-765?", a: "We could not confirm this from USCIS in December 2026. USCIS announced on 12 December 2025 that self-submitted photos will no longer be accepted. Follow the current Form I-765 instructions and what the online form asks you for." },
+  { q: "How many pixels is a 2 \u00d7 2 inch photo?", a: "The size is given in inches, not pixels. 600 \u00d7 600 pixels is a common choice for a 2 \u00d7 2 inch photo and is what our tool makes by default. That number is our choice, not a USCIS rule." },
   { q: "Are my documents uploaded to FitTheFile?", a: "No. The tools run in your browser, so your photo and documents never leave your device." },
 ];
 
@@ -49,19 +49,22 @@ export default function OptI765UploadPost() {
         <ArticleHeader title={post.title} date={post.date} readTime={post.readTime} />
         <ArticleBody>
           <P>
-            If you file Form I-765 online for OPT or the STEM OPT extension, every file you attach has to be an accepted type and under USCIS's size limit, and the photo has to be a 2 × 2 inch passport-style picture. This guide lists the published rules and shows how to fix a file that doesn't meet them, using the free <Link href="/uscis-i-765-opt-photo-document-resizer" style={linkStyle}>OPT / I-765 photo and file tool</Link>. It is not legal advice; for what to submit, follow the Form I-765 instructions and your school's DSO.
+            If you file Form I-765 online for OPT or the STEM OPT extension, every file you attach has to be an accepted type and no larger than USCIS's size limit. The photo rule changed in December 2025, so read the photo section before you prepare one. This guide lists what USCIS has published and shows how to fix a file that doesn't fit, using the free <Link href="/uscis-i-765-opt-photo-document-resizer" style={linkStyle}>OPT / I-765 photo and file tool</Link>. It is general information. For what to submit, follow the current Form I-765 instructions and ask your school's DSO.
           </P>
           <H2>The Published Upload Rules</H2>
           <P>
-            USCIS's page on tips for filing forms online says evidence can be uploaded as PDF, JPG, JPEG, TIF or TIFF, and that each file can be no larger than 6MB. Documents in another language need an English translation uploaded with them. A USCIS webinar on filing the I-765 for OPT adds a practical point: file names should use only English letters, numbers, spaces, periods, hyphens, underscores and parentheses, because other characters can make an upload fail. We checked these against the USCIS pages in November 2026.
+            USCIS's <a href="https://www.uscis.gov/file-online/tips-for-filing-forms-online" style={linkStyle} rel="noopener noreferrer" target="_blank">Tips for Filing Forms Online</a> page says: "Files must not be larger than 6MB in size, and must be in one of these formats: PDF, JPG, JPEG, TIF or TIFF." It also says documents in a foreign language need an English translation uploaded with the original. A <a href="https://www.uscis.gov/sites/default/files/document/outreach-engagements/USCIS_Online_Filing_Webinar_Form_I-765_Application_for_Employment_Authorization_for_F-1_Students_Seeking_OPT.pdf" style={linkStyle} rel="noopener noreferrer" target="_blank">USCIS webinar</a> on filing the I-765 for OPT adds that file names should use English letters, numbers, spaces, periods, hyphens, underscores and parentheses. We checked both in December 2026.
           </P>
-          <H2>The Photo</H2>
+          <H2>The Photo Rule Changed in December 2025</H2>
           <P>
-            The form asks for a passport-style photo that follows the Department of State's specifications: 2 × 2 inches (51 × 51 mm) on a white or off-white background. The rule is in inches, not pixels. Our <Link href="/uscis-i-765-opt-photo-document-resizer" style={linkStyle}>I-765 photo tool</Link> crops your picture to a centred square at 600 × 600 or 1200 × 1200 pixels and saves a JPEG far below 6MB. Those pixel sizes are our choice for a 2 × 2 inch photo, not a USCIS requirement. Leave some space around your head in the original, because the square crop removes the sides of a tall photo.
+            On 12 December 2025 USCIS published an alert called <a href="https://www.uscis.gov/newsroom/alerts/new-photo-policy-helps-prevent-immigration-fraud-through-enhanced-identity-verification" style={linkStyle} rel="noopener noreferrer" target="_blank">New Photo Policy Helps Prevent Immigration Fraud Through Enhanced Identity Verification</a>. It says "self-submitted photos will no longer be accepted" and that only photos taken by USCIS or other authorized entities will be used. USCIS may schedule a biometrics appointment and take your photo there.
           </P>
-          <H2>A Change to Know About</H2>
           <P>
-            In December 2025 USCIS announced that it will no longer use photos that applicants submit themselves. It may take your photo at a biometrics appointment even though the online form still has a photo upload. Check the current Form I-765 instructions for how recent a photo must be and what applies to you.
+            What we could not confirm: when we checked in December 2026, we were not able to read the current Form I-765 instructions on uscis.gov, so we cannot tell you whether the online form still asks for a photo upload. University international offices reported in early 2026 that the instructions still asked for photos at that time. That may have changed. Open the <a href="https://www.uscis.gov/i-765" style={linkStyle} rel="noopener noreferrer" target="_blank">Form I-765 page</a>, read the current instructions, and do what the online form asks.
+          </P>
+          <H2>If You Are Asked for a Photo</H2>
+          <P>
+            A passport-style photo follows the Department of State's specifications: 2 × 2 inches (51 × 51 mm) on a white or off-white background. The size is in inches, not pixels. Our <Link href="/uscis-i-765-opt-photo-document-resizer" style={linkStyle}>I-765 photo tool</Link> crops your picture to a centred square at 600 × 600 or 1200 × 1200 pixels and saves a JPEG far below 6MB. Those pixel sizes are our choice for a 2 × 2 inch photo, not a USCIS requirement. Leave some space around your head in the original, because the square crop removes the sides of a tall photo.
           </P>
           <CtaBox toolSlug="uscis-i-765-opt-photo-document-resizer" toolName="OPT / I-765 Photo and File Tool" />
           <H2>Getting Documents Under 6MB</H2>

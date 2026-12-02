@@ -20,6 +20,12 @@ const DPI_LADDER = [150, 120, 100, 85, 72, 60, 50, 40];
 const MIN_GOOD_QUALITY = 0.35;
 const MAX_PAGES = 60;
 
+// A result that fits the limit can still be too small to read. Scans at 50 DPI or
+// less, or below 72 DPI with heavy JPEG compression, lose most small text.
+const isHardToRead = (o: Outcome) =>
+  o.reachedTarget && !o.keptOriginal && o.dpi !== null && o.quality !== null &&
+  (o.dpi <= 50 || (o.dpi < 72 && o.quality < 0.4));
+
 const fmt = (b: number) => (b < 1024 * 1024 ? `${(b / 1024).toFixed(1)} KB` : `${(b / 1024 / 1024).toFixed(2)} MB`);
 
 async function loadPdfjs() {
@@ -204,6 +210,7 @@ export default function PdfTargetSizeCompressor({ defaultKb }: { defaultKb: numb
     run(f, targetKb);
   };
 
+  const hardToRead = outcome ? isHardToRead(outcome) : false;
   const downloadName = file && outcome ? file.name.replace(/\.pdf$/i, "") + `-${outcome.targetKb}kb.pdf` : "compressed.pdf";
 
   return (
@@ -232,8 +239,10 @@ export default function PdfTargetSizeCompressor({ defaultKb }: { defaultKb: numb
 
       {outcome && file && (
         <div ref={resultRef} className="scale-in" style={{ marginTop: "1.5rem", padding: "1.5rem", border: "1px solid var(--card-border)", borderRadius: "1rem", background: "var(--card-bg)" }}>
-          <p style={{ fontWeight: 700, fontSize: "1.1rem", marginBottom: "0.5rem", color: outcome.reachedTarget ? "var(--success)" : "var(--warning)" }}>
-            {outcome.keptOriginal && !outcome.reachedTarget
+          <p style={{ fontWeight: 700, fontSize: "1.1rem", marginBottom: "0.5rem", color: outcome.reachedTarget && !hardToRead ? "var(--success)" : "var(--warning)" }}>
+            {hardToRead
+              ? `${fmt(outcome.size)}, under ${outcome.targetKb} KB, but it may be hard to read`
+              : outcome.keptOriginal && !outcome.reachedTarget
               ? `Couldn't reach ${outcome.targetKb} KB — your original (${fmt(outcome.size)}) is already the smallest version`
               : outcome.keptOriginal
               ? `✓ Already under ${outcome.targetKb} KB (${fmt(outcome.size)}) — no changes needed`
@@ -245,6 +254,11 @@ export default function PdfTargetSizeCompressor({ defaultKb }: { defaultKb: numb
             Original: {fmt(file.size)}
             {!outcome.keptOriginal && <> · {outcome.pages} page{outcome.pages > 1 ? "s" : ""} · {outcome.dpi} DPI · quality {Math.round((outcome.quality ?? 0) * 100)}%</>}
           </p>
+          {hardToRead && (
+            <p role="status" style={{ marginTop: "0.9rem", padding: "0.75rem 1rem", background: "rgba(234,179,8,0.08)", border: "1px solid rgba(234,179,8,0.3)", borderRadius: "0.5rem", fontSize: "0.9rem", lineHeight: 1.6, color: "var(--foreground)" }}>
+              <strong>⚠ Check this file before you upload it.</strong> This fits under {outcome.targetKb} KB, but the pages had to be made very small and text may not be readable. Open the file and check it first. To keep it readable, {outcome.pages > 1 && <><Link href="/split-pdf" style={{ color: "var(--primary)" }}>upload fewer pages</Link> or </>}use a higher limit.
+            </p>
+          )}
           <a href={outcome.url} download={downloadName}
             style={{ display: "inline-block", marginTop: "0.9rem", background: "#15803d", color: "white", padding: "0.7rem 1.5rem", borderRadius: "0.625rem", fontWeight: 600, textDecoration: "none" }}>
             Download PDF
@@ -258,7 +272,7 @@ export default function PdfTargetSizeCompressor({ defaultKb }: { defaultKb: numb
             <p style={{ marginTop: "1rem", fontSize: "0.85rem", color: "var(--muted)", lineHeight: 1.6 }}>
               To fit under a size limit, each page is saved as an image, so text in the result can&apos;t be selected or searched.
               {!outcome.reachedTarget && <> This PDF has too many pages for {outcome.targetKb} KB — try a larger target, or <Link href="/split-pdf" style={{ color: "var(--primary)" }}>split it</Link> and compress the parts.</>}
-              {outcome.reachedTarget && (outcome.dpi ?? 999) < 72 && <> At this size, small text may be hard to read — check the file before you submit it.</>}
+              {outcome.reachedTarget && !hardToRead && (outcome.dpi ?? 999) < 72 && <> At this size, small text may be hard to read — check the file before you submit it.</>}
             </p>
           )}
         </div>

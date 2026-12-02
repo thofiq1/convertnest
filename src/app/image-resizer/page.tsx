@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize, isDuplicateFile } from "@/utils/fileValidation";
@@ -281,13 +282,16 @@ export default function ImageResizer() {
     <ErrorBoundary>
     <ToolLayout
       slug="image-resizer"
-      title="Image Resizer"
-      description="Resize images to exact dimensions, by percentage, or social media presets. Batch resize supported."
+      title="Image Resizer (Resize Image in Pixels)"
+      description="Resize images to exact pixels, by percentage or to a social media size. Resize one image or many at once. Free, no signup, nothing uploaded."
+      related={["image-crop", "image-compressor", "image-converter"]}
+      guides={["how-to-resize-signature-for-online-form", "how-to-reduce-image-size-for-website"]}
       faqs={[
-        { question: "How do I resize without stretching my photo?", answer: "Use Exact Size with the aspect-ratio lock on, or Percentage mode. Both keep the original proportions." },
-        { question: "Do the social media presets crop my image?", answer: "Yes, if the shape differs. Presets scale your photo to fill the preset's exact width and height and trim the edges evenly (centre crop), so nothing is stretched. To choose the crop yourself, use the Crop Image tool first." },
-        { question: "Can I resize several images at once?", answer: "Yes. Add multiple images, apply the same settings, and download them individually or as a ZIP file." },
-        { question: "Does resizing also reduce file size?", answer: "Making an image smaller in pixels usually makes the file smaller too. If you need to get under a specific KB limit, use one of the compress-image-to-KB tools." },
+        { question: "How do I resize without stretching my photo?", answer: "Use Exact Size with the lock on, or Percentage. Both keep the original shape. With the lock on you type the width and the tool works out the height." },
+        { question: "Do the social media presets crop my image?", answer: "Yes, if the shape is different. A preset scales your photo to fill its exact width and height and trims the edges evenly from the centre, so nothing is stretched. To choose the crop yourself, use the Crop Image tool first." },
+        { question: "Can I make an image larger?", answer: "Yes. You can type bigger dimensions, or set Percentage up to 200%. The image gets more pixels but no new detail, so a much larger copy will look soft. The longest side can be at most 16,384 pixels." },
+        { question: "Can I resize several images at once?", answer: "Yes. Add several images and the same settings apply to all of them. Download each one or all of them as a ZIP file." },
+        { question: "Does resizing also reduce the file size?", answer: "Fewer pixels usually means a smaller file. The tool does not aim at a KB size, though. If a form needs a file under a fixed limit, use one of the compress-image-to-KB tools." },
       ]}
     >
       {sizeWarnings.length > 0 && (
@@ -540,16 +544,23 @@ export default function ImageResizer() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Resize Images Online
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to resize an image
         </h2>
-        <p>
-          Upload images and choose your resize method: exact pixel dimensions with aspect ratio lock,
-          percentage scaling, or preset social media sizes (Instagram, Facebook, Twitter, YouTube, LinkedIn).
-          Optionally convert to a different format and adjust quality. Batch resize multiple images and
-          download them individually or as a ZIP. All processing happens in your browser — your images
-          are never uploaded.
-        </p>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop your images on the box above, or click it to browse. The images open in your browser and are not uploaded.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Choose a mode: Exact Size to type the width and height in pixels, Percentage to scale from 10% to 200%, or Social Media to pick a ready size.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Pick an output format. Keep Original is selected for you. For JPEG and WebP you can also set the quality.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Resize, then download each image or all of them in a single ZIP file.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
+        </h2>
+        <p>In Exact Size mode the lock is on at first. You type the width and the height follows, so the picture keeps its shape. When you resize several images with the lock on, each one gets that width and its own matching height. Turn the lock off to type both numbers. The picture is then stretched to fit them if the shape is different.</p>
+        <p style={{ marginTop: "0.75rem" }}>The Social Media sizes are Instagram Post (1080 x 1080), Instagram Story (1080 x 1920), Facebook Cover (820 x 312), Twitter Header (1500 x 500), YouTube Thumbnail (1280 x 720), LinkedIn Banner (1584 x 396), Full HD (1920 x 1080) and 4K (3840 x 2160). A preset fills the whole size and trims what does not fit, from the centre. To decide what is cut, use <Link href="/image-crop" style={{ color: "var(--primary)", textDecoration: "underline" }}>Crop Image</Link> first.</p>
+        <p style={{ marginTop: "0.75rem" }}>Keep Original saves a PNG as a PNG and a WebP as a WebP. Other types are saved as JPG. JPEG cannot store transparency, so transparent areas become white in a JPEG. Each image can be up to 50 MB, and the longest side of the result can be at most 16,384 pixels.</p>
+        <p style={{ marginTop: "0.75rem" }}>The resizer sets pixels, not file size. To get under a KB limit, use <Link href="/compress-image-to-50kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress Image to 50KB</Link> or the <Link href="/image-compressor" style={{ color: "var(--primary)", textDecoration: "underline" }}>Image Compressor</Link>. For signatures on application forms, read <Link href="/blog/how-to-resize-signature-for-online-form" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to resize a signature for online forms</Link>.</p>
       </section>
     </ToolLayout>
     </ErrorBoundary>

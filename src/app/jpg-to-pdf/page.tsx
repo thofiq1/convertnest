@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize, isDuplicateFile } from "@/utils/fileValidation";
@@ -231,13 +232,15 @@ export default function JPGtoPDF() {
     <ErrorBoundary>
     <ToolLayout
       slug="jpg-to-pdf"
-      title="JPG to PDF"
-      description="Convert images to PDF. Supports JPG, PNG, WebP, and BMP. Reorder, set page size, orientation, and margins."
+      title="JPG to PDF Converter (Image to PDF)"
+      description="Turn JPG, PNG or WebP images into one PDF, one image per page. Set the page size, orientation and margin. Free, no signup, nothing uploaded."
+      related={["pdf-to-jpg", "merge-pdf", "compress-pdf"]}
       faqs={[
-        { question: "Can I put several images into one PDF?", answer: "Yes. Add as many images as you need, drag them into order, and each image becomes one page of the PDF, top to bottom." },
-        { question: "Which page sizes can I choose?", answer: "A4, US Letter, or Fit, which makes each page the size of its image. You can also set orientation and a margin of 0 to 72 points." },
-        { question: "Which image formats are supported?", answer: "JPG and PNG are added directly. Other formats your browser can open, such as WebP, are converted to JPG first." },
-        { question: "My PDF is too big for an upload form. What now?", answer: "Run the finished PDF through Compress PDF or one of the compress-PDF-to-KB tools to bring it under the limit." },
+        { question: "Can I put several images into one PDF?", answer: "Yes. Add all the images, drag them into order, and each image becomes one page of the PDF, from first to last." },
+        { question: "Which page sizes can I choose?", answer: "A4, US Letter, or Fit to Image, which makes each page the size of its image. You can also set the orientation and a margin from 0 to 72 points (72 points is one inch)." },
+        { question: "Why is my image small in the middle of the page?", answer: "On A4 and US Letter pages the tool shrinks a large image to fit, but it never enlarges a small one, because enlarging makes pictures blurry. Choose Fit to Image to make the page match the picture instead." },
+        { question: "Which image formats work?", answer: "JPG, PNG, WebP, BMP and GIF work in current browsers. The file picker shows every image type, but HEIC photos from an iPhone and TIFF files fail in most browsers. Convert HEIC with the HEIC to JPG tool first." },
+        { question: "Is it free, and are my images uploaded?", answer: "The PDF is built inside your browser and your images never leave your device. The tool is free with no signup and adds no watermark. The site is paid for by ads. Each image can be up to 50 MB." },
       ]}
     >
       {sizeWarnings.length > 0 && (
@@ -402,15 +405,22 @@ export default function JPGtoPDF() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Convert Images to PDF
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to convert JPG images to a PDF
         </h2>
-        <p>
-          Select or drag and drop your images (JPG, PNG, WebP, or BMP). Drag to reorder them — images
-          convert top to bottom. Choose your page size (A4, US Letter, or fit to image), orientation,
-          and margins. Click Convert and download your PDF. All processing happens in your browser —
-          your images are never uploaded anywhere.
-        </p>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop your images on the box above, or click it to browse. The images open in your browser and are not uploaded.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Drag the small previews into the order you want. Each image becomes one page.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Choose the page size (A4, US Letter or Fit to Image), the orientation and the margin.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Convert, then Download PDF. The file is named after the first image.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
+        </h2>
+        <p>On A4 and US Letter pages, a large image is shrunk to fit inside the margins. A small image is not enlarged. It stays at its own size in the middle of the page, where one pixel takes one point (1/72 inch). If you want no white space, choose Fit to Image and set the margin to 0. With Auto orientation, a wide image gets a landscape page.</p>
+        <p style={{ marginTop: "0.75rem" }}>The file picker shows every image type, but the tool can only use formats your browser can open. JPG and PNG go into the PDF as they are. WebP, BMP and GIF are first saved as JPG, and any transparent area becomes white. HEIC photos from an iPhone and TIFF files fail in most browsers. When a file cannot be read, an error names it after you click Convert, and no PDF is made until you remove it. Convert HEIC photos with <Link href="/heic-to-jpg" style={{ color: "var(--primary)", textDecoration: "underline" }}>HEIC to JPG</Link> first.</p>
+        <p style={{ marginTop: "0.75rem" }}>The tool does not compress the PDF, so many large photos make a large file. If a form has a size limit, use <Link href="/compress-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress PDF</Link> or <Link href="/compress-pdf-to-200kb" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress PDF to 200KB</Link> afterwards. To add the pages to a PDF you already have, use <Link href="/merge-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Merge PDF</Link>. For more detail, read <Link href="/blog/how-to-convert-jpg-to-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to combine photos into one PDF</Link>.</p>
       </section>
     </ToolLayout>
     </ErrorBoundary>

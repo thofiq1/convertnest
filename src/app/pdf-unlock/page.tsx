@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
+import Link from "next/link";
 import ToolLayout from "@/components/ToolLayout";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { validateFileSize, formatFileSize } from "@/utils/fileValidation";
@@ -184,13 +185,15 @@ function PdfUnlockTool() {
   return (
     <ToolLayout
       slug="pdf-unlock"
-      title="Unlock PDF — Remove Password"
-      description="Remove password protection from PDF files. Enter the password you know and download an unlocked copy. Free online tool."
+      title="Unlock PDF (Remove PDF Password)"
+      description="Remove the password from a PDF when you know it. Enter the password once and download an unlocked copy. Free, no signup, nothing uploaded."
+      related={["merge-pdf", "split-pdf", "compress-pdf"]}
       faqs={[
-        { question: "Can this tool remove a password I don't know?", answer: "No. It is not a password cracker. You must enter the correct password to open and unlock the file." },
-        { question: "Will the unlocked PDF look the same?", answer: "Yes. The unlocked copy keeps the original pages, so text stays selectable and searchable and the quality is unchanged. For a few unusual files the tool falls back to redrawing each page as an image; those look the same but their text can't be selected." },
-        { question: "Is my password sent anywhere?", answer: "No. The PDF is opened and rebuilt in your browser, and the password is only used there." },
-        { question: "What can I do after unlocking?", answer: "You can merge, split, rotate or add page numbers to the unlocked copy, since those tools can't open password-protected PDFs." },
+        { question: "Can this tool remove a password I do not know?", answer: "No. It is not a password cracker. If the PDF asks for a password when you open it, you must type the correct password here too." },
+        { question: "Will the unlocked PDF look the same?", answer: "Yes. The unlocked copy keeps the original pages, so text stays selectable and searchable and the quality is unchanged. For a few unusual files the tool falls back to redrawing each page as an image. Those look the same, but their text cannot be selected, and the tool tells you when this happens." },
+        { question: "Is my password sent anywhere?", answer: "No. The PDF is opened and rebuilt in your browser, and the password is only used there. Nothing is uploaded." },
+        { question: "My PDF opens without a password but I cannot print or copy. Can this help?", answer: "Yes. The tool detects PDFs that open normally but carry restrictions on printing, copying or editing, and offers a Remove Restrictions button. No password is needed for that. Only do this with documents you have the right to change." },
+        { question: "What can I do after unlocking?", answer: "You can merge, split, rotate or add page numbers to the unlocked copy. Those tools cannot open a PDF that still needs a password." },
       ]}
     >
       {!file ? (
@@ -353,15 +356,23 @@ function PdfUnlockTool() {
       )}
 
       <section style={{ marginTop: "3rem", color: "var(--muted)", fontSize: "0.9rem", lineHeight: 1.7 }}>
-        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", marginBottom: "0.5rem" }}>
-          How to Remove Password from a PDF Online
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          How to remove a password from a PDF
         </h2>
-        <p>
-          Upload your password-protected PDF and enter the password you already know. This tool will decrypt
-          the file and let you download an unlocked copy that opens without a password. This is not a
-          password cracker &mdash; you must know the password to use this tool. All processing happens
-          locally in your browser. Your files and passwords are never sent to any server.
-        </p>
+        <ol style={{ paddingLeft: "1.25rem", listStyle: "decimal" }}>
+          <li style={{ marginBottom: "0.35rem" }}>Drop the PDF on the box above, or click it to browse. The file opens in your browser and is not uploaded.</li>
+          <li style={{ marginBottom: "0.35rem" }}>If the PDF needs a password to open, type the password you know and click Unlock PDF.</li>
+          <li style={{ marginBottom: "0.35rem" }}>If the PDF opens without a password but has restrictions, click Remove Restrictions. No password is needed.</li>
+          <li style={{ marginBottom: "0.35rem" }}>Click Download Unlocked PDF. The new file has -unlocked at the end of its name and opens without a password.</li>
+        </ol>
+
+        <h2 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--foreground)", margin: "1.75rem 0 0.5rem" }}>
+          Good to know
+        </h2>
+        <p>You must know the password for a PDF that asks for one when it opens. The tool cannot guess, recover or crack a forgotten password. If you type the wrong one, you see an error and can try again.</p>
+        <p style={{ marginTop: "0.75rem" }}>The tool works on one PDF at a time, up to 100 MB. If the file has no protection, the tool tells you and makes no copy. In the normal case the unlocked copy keeps its selectable text and the same quality. For a few unusual files, each page is redrawn as an image instead, and a note under the download button tells you so.</p>
+        <p style={{ marginTop: "0.75rem" }}>The password is used only inside your browser. Your original file is not changed, so delete it yourself if you no longer want a locked copy.</p>
+        <p style={{ marginTop: "0.75rem" }}>After unlocking you can use the copy in <Link href="/merge-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Merge PDF</Link>, <Link href="/split-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Split PDF</Link> or <Link href="/compress-pdf" style={{ color: "var(--primary)", textDecoration: "underline" }}>Compress PDF</Link>. For a full walk-through, read <Link href="/blog/how-to-unlock-pdf-remove-password" style={{ color: "var(--primary)", textDecoration: "underline" }}>how to unlock a PDF when you know the password</Link>.</p>
       </section>
     </ToolLayout>
   );
