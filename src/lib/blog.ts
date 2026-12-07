@@ -478,6 +478,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "rotate-pdf",
     relatedToolName: "Rotate PDF",
   },
+  {
+    slug: "how-to-resize-image-to-exact-pixels",
+    title: "How to Resize an Image to Exact Pixels Without Stretching",
+    description:
+      "Resize a photo to an exact width and height in pixels, such as 600 × 600, without stretching it. Crop to shape, then resize. Free, in your browser.",
+    date: "2026-12-07",
+    readTime: "4 min read",
+    keywords: ["resize image to exact pixels", "resize image without stretching", "resize photo to 600x600", "change image dimensions", "resize image in pixels"],
+    relatedTool: "image-resizer",
+    relatedToolName: "Image Resizer",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {

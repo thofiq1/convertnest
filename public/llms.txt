@@ -82,4 +82,4 @@
 - [How to Compress a PDF to 50KB (and When 50KB Is Not Enough)](https://fitthefile.com/blog/how-to-compress-pdf-to-50kb): Get a PDF under 50KB for strict upload forms. Our tests show what fits: usually one page. Plus what to do when the text turns blurry.
 - [How to Combine Photos into One PDF (JPG to PDF, Free)](https://fitthefile.com/blog/how-to-convert-jpg-to-pdf): Put several JPG or PNG photos into a single PDF, one per page. Set the order, page size and margin. Free, and it runs in your browser.
 - [How to Rotate PDF Pages and Save the File the Right Way Up](https://fitthefile.com/blog/how-to-rotate-pdf-pages): Fix sideways or upside-down pages in a PDF. Rotate one page or all of them and save the change for good. Free, with no upload and no quality loss.
-
+- [How to Resize an Image to Exact Pixels Without Stretching](https://fitthefile.com/blog/how-to-resize-image-to-exact-pixels): Resize a photo to an exact width and height in pixels, such as 600 × 600, without stretching it. Crop to shape, then resize. Free, in your browser.
