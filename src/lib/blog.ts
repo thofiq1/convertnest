@@ -489,6 +489,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-resizer",
     relatedToolName: "Image Resizer",
   },
+  {
+    slug: "how-to-add-watermark-to-pdf",
+    title: "How to Add a Watermark to a PDF for Free (No Upload)",
+    description:
+      "Put DRAFT, CONFIDENTIAL or your name across every page of a PDF. Choose position, size, opacity and color. Free, and it runs in your browser.",
+    date: "2026-12-09",
+    readTime: "4 min read",
+    keywords: ["add watermark to pdf", "add watermark to pdf free", "watermark pdf online", "confidential watermark pdf", "draft watermark pdf"],
+    relatedTool: "pdf-watermark",
+    relatedToolName: "PDF Watermark",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
