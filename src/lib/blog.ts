@@ -500,6 +500,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "pdf-watermark",
     relatedToolName: "PDF Watermark",
   },
+  {
+    slug: "how-to-crop-image-to-square",
+    title: "How to Crop a Photo to a Square (1:1) for Profiles and Forms",
+    description:
+      "Crop any photo to a 1:1 square for a profile picture, listing or form. Lock the shape, drag the box and download. Free, and it runs in your browser.",
+    date: "2026-12-09",
+    readTime: "4 min read",
+    keywords: ["crop image to square", "crop photo to square", "square crop 1:1", "crop picture for profile photo", "make a photo square"],
+    relatedTool: "image-crop",
+    relatedToolName: "Image Crop",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
