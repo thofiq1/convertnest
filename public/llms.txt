@@ -20,8 +20,10 @@
 - [SVG to PNG](https://fitthefile.com/svg-to-png): Convert SVG vector files to PNG or JPG at any resolution. Scale up to 4x for high-res output.
 - [HTML to PDF](https://fitthefile.com/html-to-pdf): Convert HTML code or web content to PDF. Paste your HTML and download a clean PDF document.
 - [PDF Unlock](https://fitthefile.com/pdf-unlock): Remove password from PDF files. Enter the password you know and download an unlocked copy.
+- [Compress PDF to 20KB](https://fitthefile.com/compress-pdf-to-20kb): Compress a PDF to under 20KB, for one-page forms and signature documents with a very strict limit. Pages are saved as images.
 - [Compress PDF to 50KB](https://fitthefile.com/compress-pdf-to-50kb): Compress a PDF to under 50KB, for single-page certificates and exam or government forms. Pages are saved as images.
 - [Compress PDF to 100KB](https://fitthefile.com/compress-pdf-to-100kb): Compress a PDF to under 100KB, for job applications, exam forms and university portals. Pages are saved as images.
+- [Compress PDF to 150KB](https://fitthefile.com/compress-pdf-to-150kb): Compress a PDF to under 150KB, for certificates, mark sheets and ID proofs on application portals. Pages are saved as images.
 - [Compress PDF to 200KB](https://fitthefile.com/compress-pdf-to-200kb): Compress a PDF to under 200KB, for government forms, visa applications and certificates. Pages are saved as images.
 - [Compress PDF to 300KB](https://fitthefile.com/compress-pdf-to-300kb): Compress a PDF to under 300KB, for scanned documents, application packets and visa forms. Pages are saved as images.
 - [Compress PDF to 500KB](https://fitthefile.com/compress-pdf-to-500kb): Compress a PDF to under 500KB, for email attachments, resumes and multi-page documents. Pages are saved as images.

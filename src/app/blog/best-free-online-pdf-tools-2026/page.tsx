@@ -105,13 +105,17 @@ export default function BestFreePdfToolsBlogPost() {
 
           <H2>6. Add Watermarks</H2>
           <P>
-            Watermarks protect drafts and confidential files. The best tools let
-            you add text or image watermarks, control opacity and position, and
-            apply them across all pages in one step. FitTheFile&rsquo;s{" "}
+            A watermark marks a file as a draft, confidential or a sample. A good
+            tool lets you control the opacity and position and applies the mark
+            to all pages in one step. FitTheFile&rsquo;s{" "}
             <Link href="/pdf-watermark" style={{ color: "var(--primary)" }}>
               PDF Watermark
             </Link>{" "}
-            tool handles this entirely client-side.
+            adds a text watermark to every page, entirely in your browser. See our{" "}
+            <Link href="/blog/how-to-add-watermark-to-pdf" style={{ color: "var(--primary)" }}>
+              watermark guide
+            </Link>{" "}
+            for the settings.
           </P>
 
           <H2>7. Add Page Numbers</H2>

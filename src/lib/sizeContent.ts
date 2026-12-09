@@ -235,6 +235,30 @@ export const imageSizeContent: Record<number, SizeContent> = {
 };
 
 export const pdfSizeContent: Record<number, SizeContent> = {
+  20: {
+    metaDescription:
+      "Compress a one-page PDF to 20KB or less for very strict upload forms. Type the limit, get the best quality that fits. Free, no signup, no upload.",
+    bestFor: "Best for a single simple page, such as a form or signature sheet, with a 20KB limit.",
+    expect:
+      "20KB is the tightest PDF limit you will meet. Only a single, simple page has a real chance, and the text often becomes too soft to read at this size. The tool warns you when the result may be hard to read, and if the file cannot reach 20KB at all, it tells you the smallest size it reached. Always open the result and check it before you upload.",
+    tips: [
+      "Upload only the one page the form asks for. Use Split PDF to extract it first.",
+      "A clean black-and-white page fits far better than a colour photo of a document.",
+      "If the form also accepts JPG, Compress Image to 20KB usually gives a sharper result for one page.",
+    ],
+    faqs: [
+      {
+        question: "Can a PDF really be under 20KB?",
+        answer:
+          "Yes, for one simple page. To get there, the page is saved as a small image, so fine print may blur. A long or colourful document will not fit; split it or check whether the form allows a larger file.",
+      },
+      {
+        question: "What if the tool says it can't reach 20KB?",
+        answer:
+          "Remove every page the form does not need, crop away empty margins before making the PDF, or ask whether the portal accepts a JPG instead.",
+      },
+    ],
+  },
   50: {
     metaDescription:
       "Compress a PDF to 50KB or less for strict exam and government forms. Type the limit, get the best quality that fits. Free, no signup, no upload.",
@@ -280,6 +304,30 @@ export const pdfSizeContent: Record<number, SizeContent> = {
         question: "Why won't my PDF go under 100KB?",
         answer:
           "Long documents and high-detail colour scans need more space per page. Split it into the pages you actually need, or use a larger target if the form allows.",
+      },
+    ],
+  },
+  150: {
+    metaDescription:
+      "Compress a PDF to 150KB or less for certificate, mark sheet and ID proof uploads. Best quality that fits. Free, no signup, and nothing is uploaded.",
+    bestFor: "Best for certificates, mark sheets and ID proofs on application portals.",
+    expect:
+      "150KB sits between the strict 100KB limit and the more relaxed 200KB one. A one- or two-page certificate or ID proof usually fits while staying readable. Longer scans may need splitting. The tool tells you if your file can't reach 150KB.",
+    tips: [
+      "Upload only the pages the portal asks for. Every extra page costs space.",
+      "Check that seals, stamps and signatures are still clear in the result.",
+      "Keep the original. The compressed copy's text isn't selectable.",
+    ],
+    faqs: [
+      {
+        question: "Will a two-page mark sheet fit in 150KB?",
+        answer:
+          "Often, yes, if it was scanned cleanly. Colour scans with photos and seals need more space, so check the result and split the file if it won't fit.",
+      },
+      {
+        question: "Is 150KB the same as 0.15MB?",
+        answer:
+          "Almost. Some portals count 1MB as 1024KB and others as 1000KB, so 150KB is between about 0.146MB and 0.15MB. Aim for the KB number the form shows.",
       },
     ],
   },

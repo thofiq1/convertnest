@@ -7,7 +7,7 @@ import type { MetadataRoute } from "next";
 
 // Last update of the tool, size, exam and static pages. Change this on each
 // release that touches them. Blog posts use their own date below.
-const SITE_UPDATED = new Date("2026-12-02");
+const SITE_UPDATED = new Date("2026-12-09");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
