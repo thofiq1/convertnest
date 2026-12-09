@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AdBanner from "./AdBanner";
+import { AD_SLOTS } from "@/lib/ads";
 import ToolJsonLd from "./ToolJsonLd";
 import BreadcrumbSchema from "./BreadcrumbSchema";
 import FaqSchema from "./FaqSchema";
@@ -109,8 +110,8 @@ export default function ToolLayout({ title, description, slug, children, faqs, r
         </span>
       </div>
 
-      {/* Add a real numeric AdSense slot ID here after approval, e.g. slot="1234567890" */}
-      <AdBanner format="horizontal" />
+      {/* Slot IDs live in src/lib/ads.ts; an empty ID renders nothing. */}
+      <AdBanner format="horizontal" slot={AD_SLOTS.toolTop} />
 
       <div style={{ marginTop: "1.5rem" }}>{children}</div>
 
@@ -242,8 +243,7 @@ export default function ToolLayout({ title, description, slug, children, faqs, r
       )}
 
       <div style={{ marginTop: "2rem" }}>
-        {/* Add a real numeric AdSense slot ID here after approval */}
-        <AdBanner format="rectangle" />
+        <AdBanner format="rectangle" slot={AD_SLOTS.toolBottom} />
       </div>
     </div>
   );

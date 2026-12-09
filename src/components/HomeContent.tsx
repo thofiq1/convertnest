@@ -5,6 +5,7 @@ import { examPages } from "@/lib/examPages";
 import Link from "next/link";
 import { tools, categories } from "@/lib/tools";
 import AdBanner from "@/components/AdBanner";
+import { AD_SLOTS } from "@/lib/ads";
 import { useState } from "react";
 import { SITE_URL } from "@/lib/site";
 import { homeFaqs } from "@/lib/homeFaqs";
@@ -359,8 +360,8 @@ export default function HomeContent() {
 
       {/* ── Main content ── */}
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "2.5rem 1.5rem" }}>
-        {/* Ad slot placeholder — replace with real AdSense slot ID after approval */}
-        {/* <AdBanner format="horizontal" slot="REAL_SLOT_ID" /> */}
+        {/* Slot IDs live in src/lib/ads.ts; an empty ID renders nothing. */}
+        <AdBanner format="horizontal" slot={AD_SLOTS.homeTop} />
 
         {/* ── Category pills + tools grid ── */}
         <section id="tools" style={{ marginTop: "2rem" }}>
@@ -479,8 +480,7 @@ export default function HomeContent() {
         </section>
 
         <div style={{ marginTop: "2.5rem" }}>
-          {/* Ad slot placeholder — replace with real AdSense slot ID after approval */}
-          {/* <AdBanner format="rectangle" slot="REAL_SLOT_ID" /> */}
+          <AdBanner format="rectangle" slot={AD_SLOTS.homeMiddle} />
         </div>
 
         {/* ── How it works ── */}

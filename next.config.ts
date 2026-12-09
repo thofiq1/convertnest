@@ -10,8 +10,9 @@ const securityHeaders = [
   { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" },
 ];
 
-// Old Vercel hostnames that still serve the full site.
-const OLD_HOSTS = ["convertnest-app.vercel.app", "convertnest-nu.vercel.app"];
+// Hostnames that still serve the full site: old Vercel names, plus www, so
+// Google sees one address per page (the canonical tags already point here).
+const OLD_HOSTS = ["convertnest-app.vercel.app", "convertnest-nu.vercel.app", "www.fitthefile.com"];
 
 const nextConfig: NextConfig = {
   cacheComponents: true,

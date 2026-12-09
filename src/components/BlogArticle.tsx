@@ -3,6 +3,8 @@ import type { BlogPost } from "@/lib/blog";
 import { getRelatedPosts, blogPosts } from "@/lib/blog";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import BreadcrumbSchema from "./BreadcrumbSchema";
+import AdBanner from "./AdBanner";
+import { AD_SLOTS } from "@/lib/ads";
 
 export function Breadcrumb({ postTitle }: { postTitle: string }) {
   return (
@@ -254,6 +256,7 @@ export function ArticleWrapper({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      <AdBanner format="rectangle" slot={AD_SLOTS.blogEnd} />
     </div>
   );
 }
@@ -268,6 +271,8 @@ export function ArticleBody({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      {/* Ad after the article text, before the FAQ. Slot IDs live in src/lib/ads.ts. */}
+      <AdBanner format="auto" slot={AD_SLOTS.blogAfterArticle} />
     </div>
   );
 }
