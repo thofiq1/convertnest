@@ -511,6 +511,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-crop",
     relatedToolName: "Image Crop",
   },
+  {
+    slug: "how-to-convert-svg-to-png-high-resolution",
+    title: "How to Convert SVG to PNG at High Resolution (Free, No Upload)",
+    description:
+      "Turn an SVG logo or icon into a sharp PNG. Pick a scale up to 4x or type a width in pixels, and keep the see-through background. Free, in your browser.",
+    date: "2026-12-10",
+    readTime: "4 min read",
+    keywords: ["convert svg to png high resolution", "svg to png", "svg to png transparent background", "svg to png blurry", "svg to jpg"],
+    relatedTool: "svg-to-png",
+    relatedToolName: "SVG to PNG",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
