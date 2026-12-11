@@ -522,6 +522,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "svg-to-png",
     relatedToolName: "SVG to PNG",
   },
+  {
+    slug: "how-to-convert-html-to-pdf",
+    title: "How to Convert HTML to PDF for Free (Paste Code, No Upload)",
+    description:
+      "Turn HTML code into a PDF in your browser. Paste the code, preview it, pick A4, Letter or Legal, and save. Free, and your code is not uploaded.",
+    date: "2026-12-11",
+    readTime: "4 min read",
+    keywords: ["convert html to pdf", "html to pdf", "save html as pdf", "html code to pdf", "html file to pdf free"],
+    relatedTool: "html-to-pdf",
+    relatedToolName: "HTML to PDF",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
