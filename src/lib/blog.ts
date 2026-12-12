@@ -533,6 +533,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "html-to-pdf",
     relatedToolName: "HTML to PDF",
   },
+  {
+    slug: "how-to-convert-heic-to-pdf",
+    title: "How to Convert HEIC to PDF for Free (iPhone Photos, No Upload)",
+    description:
+      "Turn iPhone HEIC photos into one PDF for an upload form. Convert to JPG, then build the PDF, in two short steps. Free, and it runs in your browser.",
+    date: "2026-12-12",
+    readTime: "4 min read",
+    keywords: ["convert heic to pdf", "heic to pdf", "iphone photo to pdf", "heic to pdf free", "heic file to pdf"],
+    relatedTool: "heic-to-jpg",
+    relatedToolName: "HEIC to JPG",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
