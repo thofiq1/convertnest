@@ -544,6 +544,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "heic-to-jpg",
     relatedToolName: "HEIC to JPG",
   },
+  {
+    slug: "how-to-convert-webp-to-jpg",
+    title: "How to Convert WebP to JPG for Free (Many at Once, No Upload)",
+    description:
+      "Saved a picture and got a .webp file? Change it to JPG in your browser, one file or many at once. Free, with no signup, and nothing is uploaded.",
+    date: "2026-12-13",
+    readTime: "4 min read",
+    keywords: ["convert webp to jpg", "webp to jpg", "webp to jpeg", "change webp to jpg", "webp to jpg free"],
+    relatedTool: "image-converter",
+    relatedToolName: "Image Converter",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
