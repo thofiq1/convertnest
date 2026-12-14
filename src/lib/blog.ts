@@ -555,6 +555,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-converter",
     relatedToolName: "Image Converter",
   },
+  {
+    slug: "how-to-merge-pdf-and-jpg-into-one-pdf",
+    title: "How to Merge a PDF and JPG Photos into One PDF (Free)",
+    description:
+      "Need one file for an upload form? Turn your photos into PDF pages, then join them to your PDF. Two short steps, free, and nothing is uploaded.",
+    date: "2026-12-14",
+    readTime: "4 min read",
+    keywords: ["merge pdf and jpg into one pdf", "combine pdf and jpg", "merge pdf and image", "add photo to pdf", "combine pdf and photos into one file"],
+    relatedTool: "merge-pdf",
+    relatedToolName: "Merge PDF",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
