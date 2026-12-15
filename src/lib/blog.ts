@@ -566,6 +566,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "merge-pdf",
     relatedToolName: "Merge PDF",
   },
+  {
+    slug: "how-to-delete-pages-from-pdf",
+    title: "How to Delete Pages from a PDF for Free (No Upload)",
+    description:
+      "Remove a blank or unwanted page from a PDF in your browser. Keep the pages you want and save a new file. Free, no signup, and nothing is uploaded.",
+    date: "2026-12-15",
+    readTime: "4 min read",
+    keywords: ["delete pages from pdf", "remove pages from pdf", "delete a page from a pdf free", "remove blank page from pdf", "delete pdf pages without acrobat"],
+    relatedTool: "split-pdf",
+    relatedToolName: "Split PDF",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
