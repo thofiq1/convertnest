@@ -577,6 +577,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "split-pdf",
     relatedToolName: "Split PDF",
   },
+  {
+    slug: "how-to-convert-png-to-jpg",
+    title: "How to Convert PNG to JPG for Free (In Your Browser, No Upload)",
+    description:
+      "Form asks for a JPG but you have a PNG screenshot or logo? Change PNG to JPG in your browser, one file or many at once. Free, and nothing is uploaded.",
+    date: "2026-12-16",
+    readTime: "4 min read",
+    keywords: ["convert png to jpg", "png to jpg", "png to jpg free", "change png to jpeg", "convert screenshot to jpg"],
+    relatedTool: "image-converter",
+    relatedToolName: "Image Converter",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
