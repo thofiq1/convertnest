@@ -588,6 +588,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-converter",
     relatedToolName: "Image Converter",
   },
+  {
+    slug: "how-to-compress-image-without-losing-quality",
+    title: "How to Compress an Image Without Losing Quality You Can See",
+    description:
+      "Make a JPG, PNG or WebP photo much smaller and keep it looking the same. Set quality, width and format in your browser. Free, and nothing is uploaded.",
+    date: "2026-12-17",
+    readTime: "4 min read",
+    keywords: ["compress image without losing quality", "reduce image file size", "compress jpg without losing quality", "compress png", "make photo file smaller"],
+    relatedTool: "image-compressor",
+    relatedToolName: "Image Compressor",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
