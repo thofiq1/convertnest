@@ -599,6 +599,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-compressor",
     relatedToolName: "Image Compressor",
   },
+  {
+    slug: "how-to-reduce-photo-size-for-email",
+    title: "How to Reduce Photo Size for Email (Free, No Upload)",
+    description:
+      "Photos too large to send by email? Make them smaller in your browser, many at once. Set the width and quality, then attach. Free, and nothing is uploaded.",
+    date: "2026-12-18",
+    readTime: "4 min read",
+    keywords: ["reduce photo size for email", "photo too large to email", "make photo smaller for email", "compress photos for email", "resize pictures for email"],
+    relatedTool: "image-compressor",
+    relatedToolName: "Image Compressor",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
