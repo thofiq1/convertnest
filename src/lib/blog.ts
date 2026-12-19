@@ -610,6 +610,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-compressor",
     relatedToolName: "Image Compressor",
   },
+  {
+    slug: "how-to-reduce-pdf-size-for-email",
+    title: "How to Reduce PDF Size for Email (Free, No Upload)",
+    description:
+      "PDF too large to send by email? Make it smaller in your browser with four compression levels. Check the new size, then attach. Free, and nothing is uploaded.",
+    date: "2026-12-19",
+    readTime: "4 min read",
+    keywords: ["reduce pdf size for email", "pdf too large to email", "compress pdf for email", "make pdf smaller for email", "shrink pdf to send by email"],
+    relatedTool: "compress-pdf",
+    relatedToolName: "Compress PDF",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
