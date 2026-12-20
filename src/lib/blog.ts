@@ -621,6 +621,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "compress-pdf",
     relatedToolName: "Compress PDF",
   },
+  {
+    slug: "how-to-convert-jpg-to-png",
+    title: "How to Convert JPG to PNG for Free (and What It Will Not Fix)",
+    description:
+      "Need a PNG but have a JPG? Change JPG to PNG in your browser, one file or many at once. Learn what stays the same. Free, and nothing is uploaded.",
+    date: "2026-12-20",
+    readTime: "4 min read",
+    keywords: ["convert jpg to png", "jpg to png", "jpg to png free", "change jpeg to png", "jpg to png transparent background"],
+    relatedTool: "image-converter",
+    relatedToolName: "Image Converter",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
