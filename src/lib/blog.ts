@@ -632,6 +632,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-converter",
     relatedToolName: "Image Converter",
   },
+  {
+    slug: "how-to-compress-image-to-500kb",
+    title: "How to Compress an Image to 500KB for Listings and Uploads",
+    description:
+      "Photo over a 500KB limit? Shrink it to a JPG under 500KB in your browser at the best quality that fits. See the size first. Free, and nothing is uploaded.",
+    date: "2026-12-21",
+    readTime: "4 min read",
+    keywords: ["compress image to 500kb", "reduce image size to 500kb", "compress jpg to 500kb", "resize image to 500kb", "photo under 500kb"],
+    relatedTool: "compress-image-to-500kb",
+    relatedToolName: "Compress Image to 500KB",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
