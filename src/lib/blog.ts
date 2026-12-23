@@ -654,6 +654,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "compress-image-to-10kb",
     relatedToolName: "Compress Image to 10KB",
   },
+  {
+    slug: "how-to-convert-screenshots-to-pdf",
+    title: "How to Turn Screenshots into One PDF (Free, No Upload)",
+    description:
+      "Several screenshots to send as one file? Combine them into a single PDF in your browser, one per page, in your order. Free, and nothing is uploaded.",
+    date: "2026-12-23",
+    readTime: "4 min read",
+    keywords: ["screenshots to pdf", "convert screenshot to pdf", "combine screenshots into one pdf", "png to pdf", "save screenshot as pdf"],
+    relatedTool: "jpg-to-pdf",
+    relatedToolName: "JPG to PDF",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
