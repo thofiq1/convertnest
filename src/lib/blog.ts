@@ -665,6 +665,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "jpg-to-pdf",
     relatedToolName: "JPG to PDF",
   },
+  {
+    slug: "how-to-reduce-png-file-size",
+    title: "How to Reduce PNG File Size and Keep Transparency (Free)",
+    description:
+      "PNG too large? Make it smaller in your browser and keep the transparent background. Set a smaller width or save as WebP. Free, and nothing is uploaded.",
+    date: "2026-12-24",
+    readTime: "4 min read",
+    keywords: ["reduce png file size", "compress png", "compress png with transparency", "make png smaller", "png compressor"],
+    relatedTool: "image-compressor",
+    relatedToolName: "Image Compressor",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
