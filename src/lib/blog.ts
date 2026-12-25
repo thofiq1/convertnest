@@ -676,6 +676,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-compressor",
     relatedToolName: "Image Compressor",
   },
+  {
+    slug: "how-to-compress-pdf-to-150kb",
+    title: "How to Compress a PDF to 150KB for Certificates and Forms",
+    description:
+      "PDF over a 150KB limit? Shrink a certificate, mark sheet or ID proof to under 150KB in your browser. See the size first. Free, and nothing is uploaded.",
+    date: "2026-12-25",
+    readTime: "4 min read",
+    keywords: ["compress pdf to 150kb", "reduce pdf size to 150kb", "pdf under 150kb", "compress pdf below 150kb", "pdf size reducer 150kb"],
+    relatedTool: "compress-pdf-to-150kb",
+    relatedToolName: "Compress PDF to 150KB",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
