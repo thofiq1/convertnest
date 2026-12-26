@@ -687,6 +687,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "compress-pdf-to-150kb",
     relatedToolName: "Compress PDF to 150KB",
   },
+  {
+    slug: "how-to-compress-image-to-300kb",
+    title: "How to Compress an Image to 300KB for Document Uploads",
+    description:
+      "Document photo over a 300KB limit? Shrink it to a JPG under 300KB in your browser and keep the text readable. See the size first. Free, nothing is uploaded.",
+    date: "2026-12-26",
+    readTime: "4 min read",
+    keywords: ["compress image to 300kb", "reduce image size to 300kb", "compress jpg to 300kb", "image under 300kb", "resize photo to 300kb"],
+    relatedTool: "compress-image-to-300kb",
+    relatedToolName: "Compress Image to 300KB",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
