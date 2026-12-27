@@ -698,6 +698,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "compress-image-to-300kb",
     relatedToolName: "Compress Image to 300KB",
   },
+  {
+    slug: "how-to-convert-bmp-to-jpg",
+    title: "How to Convert BMP to JPG for Free (In Your Browser, No Upload)",
+    description:
+      "Form or app will not take your .bmp file? Change BMP to JPG in your browser, one file or many at once. See the size first. Free, and nothing is uploaded.",
+    date: "2026-12-27",
+    readTime: "4 min read",
+    keywords: ["convert bmp to jpg", "bmp to jpg", "bmp to jpeg", "change bmp to jpg", "bmp to jpg converter free"],
+    relatedTool: "image-converter",
+    relatedToolName: "Image Converter",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
