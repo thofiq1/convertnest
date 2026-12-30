@@ -709,6 +709,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "image-converter",
     relatedToolName: "Image Converter",
   },
+  {
+    slug: "how-to-compress-image-to-150kb",
+    title: "How to Compress an Image to 150KB for ID and Form Uploads",
+    description:
+      "Photo over a 150KB limit? Shrink an ID photo or profile picture to a JPG under 150KB in your browser. See the size first. Free, and nothing is uploaded.",
+    date: "2026-12-30",
+    readTime: "4 min read",
+    keywords: ["compress image to 150kb", "reduce image size to 150kb", "compress jpg to 150kb", "image under 150kb", "resize photo to 150kb"],
+    relatedTool: "compress-image-to-150kb",
+    relatedToolName: "Compress Image to 150KB",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
