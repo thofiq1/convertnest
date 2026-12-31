@@ -720,6 +720,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "compress-image-to-150kb",
     relatedToolName: "Compress Image to 150KB",
   },
+  {
+    slug: "how-to-compress-image-to-30kb",
+    title: "How to Compress an Image to 30KB for Photo and Signature Uploads",
+    description:
+      "Photo or signature over a 30KB limit? Shrink it to a JPG under 30KB in your browser. Crop first for a sharp result. Free, and nothing is uploaded.",
+    date: "2026-12-31",
+    readTime: "4 min read",
+    keywords: ["compress image to 30kb", "reduce image size to 30kb", "compress jpg to 30kb", "photo under 30kb", "signature under 30kb"],
+    relatedTool: "compress-image-to-30kb",
+    relatedToolName: "Compress Image to 30KB",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
