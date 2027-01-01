@@ -731,6 +731,17 @@ export const blogPosts: BlogPost[] = [
     relatedTool: "compress-image-to-30kb",
     relatedToolName: "Compress Image to 30KB",
   },
+  {
+    slug: "how-to-convert-gif-to-jpg",
+    title: "How to Convert GIF to JPG or PNG (One Still Picture, Free)",
+    description:
+      "Form will not take your .gif file? Save a GIF as a still JPG or PNG picture in your browser, one file or many at once. Free, and nothing is uploaded.",
+    date: "2027-01-01",
+    readTime: "4 min read",
+    keywords: ["convert gif to jpg", "gif to jpg", "gif to png", "save gif as still image", "gif to jpeg converter free"],
+    relatedTool: "image-converter",
+    relatedToolName: "Image Converter",
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
